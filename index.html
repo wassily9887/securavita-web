@@ -49,6 +49,11 @@ button,input,textarea{font:inherit;color:inherit}:focus-visible{outline:3px soli
 .facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px;padding:0}.facts li{background:#f4ead9;border:1px solid #e2cfae;color:#4a3324;border-radius:999px;padding:7px 14px;font-size:15px}.facts b{font-weight:600;color:#8a5f1d;margin-right:4px}
 .gal button:nth-child(7):last-child{grid-column:1/-1}.gal button:nth-child(7):last-child img{aspect-ratio:21/8;object-fit:cover;width:100%}
 @media(max-width:600px){.facts{gap:6px}.facts li{font-size:13px;padding:5px 11px}}
+.h0 h1 .wd{display:inline-block;white-space:nowrap}
+@media(max-width:600px){.h0{padding-top:84px}.h0 h1{font-size:clamp(40px,12.5vw,64px)}.h0 p{font-size:17px}.h0 .st{font-size:13px;margin-bottom:12px}.h0 .ln{margin:12px auto 2px}
+.facts{justify-content:center;gap:6px;margin:12px 0 0}.facts li{font-size:12.5px;padding:4px 10px}.h0 .btn{margin-top:16px;padding:12px 22px;font-size:16px}}
+@media(max-width:600px) and (max-height:760px){.facts li:nth-child(2){display:none}}
+@media(max-width:350px){.top .mark img{height:26px}.h0{padding-top:72px}.h0 h1{font-size:38px}.h0 p{font-size:15px}.h0 .st{font-size:12px;padding:5px 12px}}
 </style>
 </head>
 <body>
@@ -65,6 +70,7 @@ button,input,textarea{font:inherit;color:inherit}:focus-visible{outline:3px soli
 .lmenu{position:absolute;right:0;top:calc(100% + 8px);min-width:170px;display:grid;gap:2px;padding:6px;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 34px #0002;z-index:40}.lmenu[hidden]{display:none}
 .lang .lmenu button{width:auto;height:42px;padding:0 14px;text-align:left;border:0;border-radius:9px;background:none;color:var(--ink);font-size:15px;font-weight:400;cursor:pointer}.lang .lmenu button:hover{background:var(--line)}.lang .lmenu [aria-pressed=true]{font-weight:600}.lang .lmenu [aria-pressed=true]::after{content:" ✓";color:var(--green)}
 @media(max-width:600px){.facts{gap:6px}.facts li{font-size:13px;padding:5px 11px}}
+@media(max-width:350px){.top .mark img{height:26px}.h0{padding-top:72px}.h0 h1{font-size:38px}.h0 p{font-size:15px}.h0 .st{font-size:12px;padding:5px 12px}}
 </style>
 <header class="top">
   <a class="mark" href="#uvod" aria-label="Secura Vita – denný stacionár"><img src="img/logo.png" alt="Secura Vita – denný stacionár" width="900" height="238"></a>
@@ -108,6 +114,7 @@ button,input,textarea{font:inherit;color:inherit}:focus-visible{outline:3px soli
 .dots{position:absolute;right:max(14px,2vw);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}.dots i{width:8px;height:8px;border-radius:50%;background:#fff8;transition:all .3s}.dots i.on{background:#fff;transform:scale(1.4)}
 @media(max-width:700px){.step,.step:nth-child(even){align-items:flex-end;justify-content:center;padding:90px 12px max(14px,env(safe-area-inset-bottom))}.card{padding:18px 20px;border-radius:18px}.card h2{font-size:32px}.card .card p{font-size:15px;margin-top:8px;line-height:1.5}.step.h0{align-items:flex-start}.card{max-width:none}.dots{display:none}}
 @media(max-width:600px){.facts{gap:6px}.facts li{font-size:13px;padding:5px 11px}}
+@media(max-width:350px){.top .mark img{height:26px}.h0{padding-top:72px}.h0 h1{font-size:38px}.h0 p{font-size:15px}.h0 .st{font-size:12px;padding:5px 12px}}
 </style>
 <div class="story" id="uvod">
   <div class="stage"><canvas id="c3" aria-label="3D model budovy denného stacionára"></canvas><div id="vg" aria-hidden="true"></div><div id="arc" aria-hidden="true"></div><div id="veil" aria-hidden="true"><svg viewBox="0 0 300 340" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path pathLength="1" d="M150 330c0-70 5-130 30-190"/><path pathLength="1" d="M180 140c-40-10-70-40-65-75 35 0 65 30 65 75Z"/><path pathLength="1" d="M180 140c10-40 45-65 80-55-5 35-40 60-80 55Z"/><path pathLength="1" d="M172 180c-35 5-70 30-75 65 35 5 70-20 75-65Z"/></svg></div><div class="dots" id="dots" aria-hidden="true"></div><div class="hint" id="hint" data-i="hint" style="display:none">Posúvajte nadol</div></div>
@@ -132,6 +139,7 @@ button,input,textarea{font:inherit;color:inherit}:focus-visible{outline:3px soli
 #lb{position:fixed;inset:0;margin:auto;border:0;padding:0;background:none;width:min(1100px,94vw);max-width:94vw;height:fit-content;max-height:94vh;overflow:visible}#lb[open]{display:flex;flex-direction:column;animation:lbin .28s ease}@keyframes lbin{from{opacity:0;transform:scale(.96)}}#lb::backdrop{background:#0d0f0eeb;backdrop-filter:blur(6px)}#lb img{border-radius:12px;width:100%;max-height:calc(94vh - 70px);object-fit:contain;background:#111;box-shadow:0 30px 80px #0008}html.lbo{overflow:hidden}
 #lb form{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;color:#f4efe6}#lb button{background:#f4efe6;color:#1d1406;border:0;border-radius:999px;min-width:44px;min-height:44px;padding:0 16px;cursor:pointer;font-size:16px}#lb .nv{display:flex;gap:8px}
 @media(max-width:600px){.facts{gap:6px}.facts li{font-size:13px;padding:5px 11px}}
+@media(max-width:350px){.top .mark img{height:26px}.h0{padding-top:72px}.h0 h1{font-size:38px}.h0 p{font-size:15px}.h0 .st{font-size:12px;padding:5px 12px}}
 </style>
 <section class="band" id="sluzby"><div class="in">
   <div class="gh"><span class="eyebrow" data-i="sv0">Denný stacionár Secura Vita</span><h2 data-i="svH">Denná starostlivosť v bezpečnom a podnetnom prostredí</h2></div>
@@ -153,6 +161,7 @@ button,input,textarea{font:inherit;color:inherit}:focus-visible{outline:3px soli
 .fee table{width:100%;border-collapse:collapse;font-size:17px}.fee td{padding:10px 0;border-bottom:1px dashed #e2cfae}.fee td:last-child{text-align:right;font-weight:600;color:#4a3324;white-space:nowrap}.fee .vp td{border-bottom:0;padding-top:14px;font-size:15px;color:var(--mute)}.fee .vp td:last-child{color:#8a5f1d}
 @media(max-width:900px){.sv3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.facts{gap:6px}.facts li{font-size:13px;padding:5px 11px}}
+@media(max-width:350px){.top .mark img{height:26px}.h0{padding-top:72px}.h0 h1{font-size:38px}.h0 p{font-size:15px}.h0 .st{font-size:12px;padding:5px 12px}}
 </style>
 <section class="band" id="galeria"><div class="in">
   <div class="gh"><h2 data-i="gH">Takto bude stacionár vyzerať</h2><p data-i="gP">Vizualizácie budovy a záhrady, ktoré pripravujeme.</p></div>
@@ -180,6 +189,7 @@ button,input,textarea{font:inherit;color:inherit}:focus-visible{outline:3px soli
 #cp-ok{color:#2f6b52;font-weight:600;font-size:15px}
 @media(max-width:900px){.stp{grid-template-columns:minmax(0,1fr)}.stp::before{left:64px;right:auto;top:40px;bottom:40px;border-top:0;border-left:2px dashed rgba(201,162,90,.55)}}
 @media(max-width:600px){.facts{gap:6px}.facts li{font-size:13px;padding:5px 11px}}
+@media(max-width:350px){.top .mark img{height:26px}.h0{padding-top:72px}.h0 h1{font-size:38px}.h0 p{font-size:15px}.h0 .st{font-size:12px;padding:5px 12px}}
 </style>
 <section class="band" id="prihlaska"><div class="in">
   <div class="ah"><span class="opn" data-i="ap">Prihlasovanie je otvorené</span><h2 data-i="sH">Ako sa prihlásiť</h2><p data-i="sP">O miesto v stacionári môžete požiadať už teraz.</p></div>
@@ -198,6 +208,7 @@ button,input,textarea{font:inherit;color:inherit}:focus-visible{outline:3px soli
 .fm .btn{justify-self:start}#ok{color:var(--gl);font-weight:500}
 @media(max-width:820px){.kt{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.facts{gap:6px}.facts li{font-size:13px;padding:5px 11px}}
+@media(max-width:350px){.top .mark img{height:26px}.h0{padding-top:72px}.h0 h1{font-size:38px}.h0 p{font-size:15px}.h0 .st{font-size:12px;padding:5px 12px}}
 </style>
 <section class="band" id="kontakt"><div class="in kt">
   <div><h2 data-i="kH">Kontakt</h2>
@@ -224,6 +235,7 @@ footer{background:var(--stone);padding:clamp(40px,5vw,64px) var(--pad) 36px;font
 footer .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 48px}footer b{display:block;color:var(--ink);font-weight:600;margin-bottom:8px}
 @media(max-width:820px){footer .in{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.facts{gap:6px}.facts li{font-size:13px;padding:5px 11px}}
+@media(max-width:350px){.top .mark img{height:26px}.h0{padding-top:72px}.h0 h1{font-size:38px}.h0 p{font-size:15px}.h0 .st{font-size:12px;padding:5px 12px}}
 </style>
 <div class="eu"><img src="img/eu.png" width="1127" height="85" loading="lazy" alt="Program Slovensko · Spolufinancovaný Európskou úniou · Ministerstvo práce, sociálnych vecí a rodiny Slovenskej republiky"></div>
 <footer><div class="in">
@@ -298,7 +310,7 @@ l=Math.max(0,L.indexOf(s));draw();
 }
 </script>
 <script>
-{const h=document.getElementById('ht'),t=h.textContent;h.setAttribute('aria-label',t);h.innerHTML=[...t].map((c,i)=>`<span class="ch" aria-hidden="true" style="--i:${i}">${c}</span>`).join('');
+{const h=document.getElementById('ht'),t=h.textContent;h.setAttribute('aria-label',t);let n=0;h.innerHTML=t.split(' ').map(w=>`<span class="wd">${[...w].map(c=>`<span class="ch" aria-hidden="true" style="--i:${n++}">${c}</span>`).join('')}</span>`).join(' ');
 const v=document.getElementById('veil'),st=document.getElementById('uvod'),hd=document.querySelector('.h0 .card');
 const arc=document.getElementById('arc');
 const f=()=>{const y=-st.getBoundingClientRect().top,H=innerHeight,W=innerWidth,e=Math.max(0,Math.min(1,y/(H*.9))),k=e*e*(3-2*e),r0=Math.min(H*.34,W*.42),R=r0+(Math.hypot(W/2,H)*1.03-r0)*k;
