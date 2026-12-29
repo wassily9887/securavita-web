@@ -129,18 +129,31 @@ button,input,textarea{font:inherit;color:inherit}:focus-visible{outline:3px soli
 <dialog id="lb"><img id="lbi" alt=""><form method="dialog"><span id="lbn"></span><span class="nv"><button type="button" id="lbp" aria-label="Predchádzajúca">‹</button><button type="button" id="lbx" aria-label="Ďalšia">›</button><button id="lbc" data-i="close">Zavrieť</button></span></form></dialog>
 
 <style>
-#prihlaska{background:var(--green);color:#f4efe6}#prihlaska a{color:#e7c385}
-.sp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px 72px}
-.sp ol{counter-reset:s}.sp li{counter-increment:s;display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 18px;padding:22px 0;border-top:1px solid #3d6a56}.sp li::before{content:counter(s);grid-row:span 2;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font-family:Marcellus,serif;font-size:20px;color:#e7c385}
-.sp li p{color:#d3ddd6}.docs{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}.docs a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid #5d8572;border-radius:999px;text-decoration:none;color:#f4efe6!important;font-size:16px}.docs a:hover{border-color:var(--gold)}
-@media(max-width:820px){.sp{grid-template-columns:minmax(0,1fr)}}
+#prihlaska{background:radial-gradient(120% 90% at 20% 0%,#2b5e49,#1f4a38 55%,#163a2c);color:#f4efe6;position:relative;overflow:hidden}
+#prihlaska::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:2px solid rgba(201,162,90,.25);box-shadow:0 0 0 40px rgba(201,162,90,.06),0 0 0 90px rgba(201,162,90,.04);pointer-events:none}
+.ah{text-align:center;max-width:760px;margin:0 auto;position:relative;z-index:1}
+.ah .opn{display:inline-flex;align-items:center;gap:10px;background:#c9a25a;color:#1d1406;font-weight:600;font-size:15px;border-radius:999px;padding:8px 18px}
+.ah .opn::before{content:"";width:9px;height:9px;border-radius:50%;background:#1f4a38;box-shadow:0 0 0 0 rgba(31,74,56,.6);animation:op 2s infinite}@keyframes op{70%{box-shadow:0 0 0 9px rgba(31,74,56,0)}}
+.ah h2{font-size:clamp(42px,6vw,76px);margin-top:20px}.ah p{color:#d3ddd6;font-size:20px;margin-top:12px}
+.stp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:clamp(36px,5vw,64px);position:relative;z-index:1;counter-reset:s}
+.stp::before{content:"";position:absolute;left:16%;right:16%;top:66px;border-top:2px dashed rgba(201,162,90,.55)}
+.stp li{position:relative;background:#fbf8f4;color:#22261f;border-radius:24px;padding:30px 28px 30px;display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 50px rgba(0,0,0,.25);counter-increment:s}
+.stp .si{width:72px;height:72px;border-radius:20px;background:#1f4a38;color:#e7c385;display:grid;place-items:center;position:relative}.stp .si svg{width:38px;height:38px}
+.stp .si::after{content:counter(s);position:absolute;right:-10px;top:-10px;width:30px;height:30px;border-radius:50%;background:#c9a25a;color:#1d1406;font:600 15px/30px Figtree,sans-serif;text-align:center}
+.stp h3{font-size:24px;font-family:Marcellus,Georgia,serif;font-weight:400;margin-top:6px}.stp p{color:#5e5a52}
+.stp .act{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:10px}
+.stp .btn{gap:10px;min-height:54px;font-size:16px}.stp .btn svg{width:20px;height:20px}
+.stp .ghost{display:inline-flex;align-items:center;gap:8px;min-height:54px;padding:0 18px;border-radius:999px;border:1.5px solid #1f4a38;color:#1f4a38;background:none;font-weight:600;cursor:pointer;font-size:16px;text-decoration:none}
+.stp .ghost:hover{background:#1f4a38;color:#fbf8f4}
+#cp-ok{color:#2f6b52;font-weight:600;font-size:15px}
+@media(max-width:900px){.stp{grid-template-columns:minmax(0,1fr)}.stp::before{left:64px;right:auto;top:40px;bottom:40px;border-top:0;border-left:2px dashed rgba(201,162,90,.55)}}
 </style>
-<section class="band" id="prihlaska"><div class="in sp">
-  <div><h2 data-i="sH">Ako sa prihlásiť</h2><p style="margin-top:18px;color:#d3ddd6" data-i="sP">O miesto v stacionári môžete požiadať už teraz.</p></div>
-  <ol>
-    <li><h3 data-i="s1">Stiahnite si žiadosť</h3><div class="docs"><a href="https://www.securavita.sk/wp-content/uploads/2026/07/Ziadost_o_poskytovanie_socialnej_sluzby_Denny_stacionar_upravena.docx" data-i="d1">Žiadosť o poskytovanie sociálnej služby (.docx)</a></div></li>
-    <li><h3 data-i="s2">Priložte integrovaný posudok</h3><p data-i="s2p">Žiadosť vyplňte a pridajte k nej integrovaný posudok o odkázanosti na sociálnu službu.</p></li>
-    <li><h3 data-i="s3">Pošlite nám ich e-mailom</h3><p><span data-i="s3p">Vyplnenú žiadosť s posudkom pošlite na</span> <a href="mailto:info@securavita.sk">info@securavita.sk</a></p></li>
+<section class="band" id="prihlaska"><div class="in">
+  <div class="ah"><span class="opn" data-i="ap">Prihlasovanie je otvorené</span><h2 data-i="sH">Ako sa prihlásiť</h2><p data-i="sP">O miesto v stacionári môžete požiadať už teraz.</p></div>
+  <ol class="stp">
+    <li><span class="si"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6h14l10 10v24a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><path d="M28 6v10h10"/><path d="M24 22v12M19 29l5 5 5-5"/></svg></span><h3 data-i="s1">Stiahnite si žiadosť</h3><p data-i="d1p">Formulár žiadosti o poskytovanie sociálnej služby.</p><div class="act"><a class="btn" href="https://www.securavita.sk/wp-content/uploads/2026/07/Ziadost_o_poskytovanie_socialnej_sluzby_Denny_stacionar_upravena.docx"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 8v24M14 22l10 10 10-10M10 40h28"/></svg><span data-i="d1">Stiahnuť žiadosť (.docx)</span></a></div></li>
+    <li><span class="si"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="11" y="8" width="26" height="34" rx="3"/><path d="M18 8V5h12v3"/><path d="M17 26l5 5 9-10"/></svg></span><h3 data-i="s2">Priložte integrovaný posudok</h3><p data-i="s2p">Žiadosť vyplňte a pridajte k nej integrovaný posudok o odkázanosti na sociálnu službu.</p></li>
+    <li><span class="si"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="11" width="36" height="26" rx="3"/><path d="m7 13 17 13 17-13"/></svg></span><h3 data-i="s3">Pošlite nám ich e-mailom</h3><p data-i="s3p">Vyplnenú žiadosť s posudkom pošlite na</p><div class="act"><a class="ghost" href="mailto:info@securavita.sk">info@securavita.sk</a><button class="ghost" id="cp" type="button" data-i="cpy">Kopírovať</button></div><span id="cp-ok" hidden data-i="cpd">Skopírované</span></li>
   </ol>
 </div></section>
 
@@ -188,6 +201,7 @@ footer .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 4
 {
 // Preklady: kľúč → [magyar, deutsch, english]. Slovenský text je priamo v HTML.
 const T={
+ap:['A jelentkezés nyitva','Anmeldung geöffnet','Applications open'],d1p:['Kérelem szociális szolgáltatás nyújtására.','Antragsformular für eine soziale Dienstleistung.','The application form for social services.'],cpy:['Másolás','Kopieren','Copy'],cpd:['Kimásolva','Kopiert','Copied'],
 hint:['Görgessen lefelé','Nach unten scrollen','Scroll down'],
 c1h:['Napok, amelyek nem magányosak.','Tage, die nicht einsam sind.','Days that aren’t lonely.'],
 c7h:['Épül. Hamarosan nyitunk.','Im Bau. Bald eröffnen wir.','Being built. Opening soon.'],
@@ -211,7 +225,7 @@ p3:['Közösségi terem és étterem','Gemeinschaftssaal und Speisesaal','Commun
 p4:['Pihenőhelyek','Ruhezonen','Places to rest'],p4p:['Akadálymentes bejárat és a legkorszerűbb szabványok szerint kialakított pihenőhelyek.','Barrierefreier Zugang und Ruhezonen nach neuesten Standards.','Step-free access and rest areas designed to the latest standards.'],
 gH:['Így fog kinézni az intézmény','So wird die Tagespflege aussehen','How the centre will look'],gP:['Az épület és a kert látványtervei.','Visualisierungen des Gebäudes und des Gartens.','Visualisations of the building and garden.'],
 sH:['Hogyan jelentkezhet','So melden Sie sich an','How to apply'],sP:['Helyért már most jelentkezhet.','Sie können sich schon jetzt um einen Platz bewerben.','You can apply for a place now.'],
-s1:['Töltse le a kérelmet','Laden Sie den Antrag herunter','Download the application'],d1:['Kérelem szociális szolgáltatás nyújtására (.docx, szlovákul)','Antrag auf eine soziale Dienstleistung (.docx, slowakisch)','Application for social services (.docx, in Slovak)'],
+s1:['Töltse le a kérelmet','Laden Sie den Antrag herunter','Download the application'],d1:['Kérelem letöltése (.docx, szlovákul)','Antrag herunterladen (.docx, slowakisch)','Download application (.docx, in Slovak)'],
 s2:['Csatolja a szakvéleményt','Fügen Sie das Gutachten bei','Attach the needs assessment'],s2p:['Töltse ki a kérelmet, és csatolja hozzá a szociális szolgáltatásra való rászorultságról szóló integrált szakvéleményt (integrovaný posudok).','Füllen Sie den Antrag aus und legen Sie das Gutachten über die Angewiesenheit auf eine soziale Dienstleistung bei (integrovaný posudok).','Fill in the application and add the integrated assessment of the need for social care (integrovaný posudok).'],
 s3:['Küldje el e-mailben','Senden Sie alles per E-Mail','Send them by email'],s3p:['A kitöltött kérelmet a szakvéleménnyel együtt küldje el ide:','Senden Sie den ausgefüllten Antrag mit dem Gutachten an','Send the completed application and assessment to'],
 kH:['Kapcsolat','Kontakt','Contact'],k1:['E-mail','E-Mail','Email'],k2:['Az egyesület székhelye','Sitz des Vereins','Registered office'],
@@ -239,6 +253,7 @@ $('#lb').onclick=e=>{if(e.target.id=='lb')$('#lb').close()};
 L.forEach((x,i)=>$('#l-'+x).onclick=()=>{l=i;try{localStorage.setItem('sv-lang',x)}catch(e){}draw()});
 const nav=o=>{$('#menu').classList.toggle('open',o);$('#mb').setAttribute('aria-expanded',o)};
 $('#mb').onclick=()=>nav(!$('#menu').classList.contains('open'));$('#menu').onclick=()=>nav(false);
+$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText('info@securavita.sk');$('#cp-ok').hidden=false;setTimeout(()=>$('#cp-ok').hidden=true,2000)}catch(e){}};
 // Formulár zatiaľ otvorí e-mail na info@securavita.sk. Na ostrom webe ho napojíme na server.
 $('#fm').onsubmit=e=>{e.preventDefault();const f=e.target,v=n=>f.elements[n].value.trim();
   const body=[t('f1')+': '+v('name'),t('f2')+': '+v('email'),t('f3')+': '+v('tel'),'',t('f4')+':',v('info')].join('\n');
@@ -288,7 +303,7 @@ const bC=cnv(512,512),bB=cnv(512,512);{const c=bC.getContext('2d'),d=bB.getConte
   c.globalAlpha=.25;c.fillStyle=Math.random()<.5?'#5a3626':'#c48a62';c.fillRect(X,Y+H*rnd(.2,.7),W,H*.25);c.globalAlpha=1;
   d.fillStyle=`rgb(${200+v},${200+v},${200+v})`;d.fillRect(X,Y,W,H)}
  noise(c,512,512,9000,.18,v=>v<.5?'#3b2418':'#d8b89a');noise(d,512,512,6000,.25,v=>v<.5?'#666':'#fff')}
-const brickMat=(rx,ry)=>new THREE.MeshStandardMaterial({map:T2(bC,rx,ry),bumpMap:T2(bB,rx,ry,false),bumpScale:.06,roughness:.92});
+const brickMat=(rx,ry)=>new THREE.MeshStandardMaterial({map:T2(bC,rx,ry),bumpMap:T2(bB,rx,ry,false),bumpScale:.11,roughness:.9});
 const brickT={repeat:{set(){}},clone(){return this}};
 // omietka
 const pC=cnv(256,256);{const x=pC.getContext('2d');x.fillStyle='#808080';x.fillRect(0,0,256,256);noise(x,256,256,14000,.35,v=>v<.5?'#6a6a6a':'#9a9a9a')}
@@ -303,6 +318,8 @@ const grassMap=T2(gC,40,40);
 // asfalt, dlažba
 const aC=cnv(256,256);{const x=aC.getContext('2d');x.fillStyle='#57595b';x.fillRect(0,0,256,256);noise(x,256,256,20000,.4,v=>v<.5?'#3e4042':'#74777a')}
 const pvC=cnv(256,256);{const x=pvC.getContext('2d');x.fillStyle='#cfc9bd';x.fillRect(0,0,256,256);for(let r=0;r<8;r++)for(let k=0;k<4;k++){x.fillStyle=`hsl(40,${rnd(6,12)}%,${rnd(74,82)}%)`;x.fillRect(k*64+(r%2?32:0)+1,r*32+1,62,30)}noise(x,256,256,6000,.15,v=>v<.5?'#9c9588':'#eee')}
+const coC=cnv(256,256);{const x=coC.getContext('2d');x.fillStyle='#9c9890';x.fillRect(0,0,256,256);noise(x,256,256,16000,.3,v=>v<.5?'#85827b':'#b3afa6');for(let i=0;i<30;i++){x.fillStyle='rgba(60,58,54,.25)';x.beginPath();x.arc(rnd(0,256),rnd(0,256),rnd(1,2.5),0,7);x.fill()}}
+const wdC=cnv(256,64);{const x=wdC.getContext('2d');x.fillStyle='#5b3d24';x.fillRect(0,0,256,64);for(let i=0;i<64;i++){x.strokeStyle=`rgba(${rnd(30,60)},${rnd(18,35)},${rnd(8,20)},${rnd(.2,.5)})`;x.lineWidth=rnd(.5,1.6);x.beginPath();const y=rnd(0,64);x.moveTo(0,y);for(let k=0;k<=256;k+=32)x.lineTo(k,y+Math.sin(k/40+i)*rnd(.5,2));x.stroke()}}
 const M=(c,o={})=>{const m=new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85},o));m.color.convertSRGBToLinear();return m};
 const white=M(0xffffff,{map:T2(pcC,2,1),roughness:.95,bumpMap:plasterBump,bumpScale:.012}),brick=brickMat(2,2),dark=M(0x2a3036,{roughness:.35,metalness:.4}),
  glass=new THREE.MeshStandardMaterial({color:0x0a1218,roughness:.03,metalness:.88,envMapIntensity:1.25}),frame=M(0x3b4045,{roughness:.45,metalness:.3}),
@@ -312,13 +329,35 @@ const gl=(a,b,c)=>{const k=cnv(64,256),x=k.getContext('2d'),g=x.createLinearGrad
 const GM=t=>new THREE.MeshStandardMaterial({map:t,roughness:.08,metalness:.55,envMapIntensity:.9});
 glass.map=gl('#8fb0c8','#4d6a80','#1e2c36');glass.metalness=.55;glass.roughness=.08;glass.envMapIntensity=.9;glass.color.set(0xffffff);glass.needsUpdate=true;
 const GV=[glass,GM(gl('#9cbad0','#56738a','#22313c')),GM(gl('#7d9cb4','#435d71','#1a2630'))];
-const pave=M(0xffffff,{map:T2(pvC,12,2),roughness:.9}),grass=M(0xffffff,{map:grassMap,roughness:1}),bark=M(0x5a4636,{roughness:.95}),wood=M(0x3e2a1a,{roughness:.65}),fabric=M(0xf2ede4,{roughness:.9,side:THREE.DoubleSide});
+// interiéry za veľkými oknami (maľovaná hĺbka miestnosti + odraz oblohy)
+const room=(W,Hh,kind)=>{const c=cnv(W,Hh),x=c.getContext('2d'),L=W*.12,R=W*.88,T=Hh*.22,B=Hh*.68;
+ x.fillStyle='#e9dcc6';x.fillRect(0,0,W,Hh);
+ let g=x.createLinearGradient(0,0,0,T);g.addColorStop(0,'#f4ecdf');g.addColorStop(1,'#e2d4bd');x.fillStyle=g;x.beginPath();x.moveTo(0,0);x.lineTo(W,0);x.lineTo(R,T);x.lineTo(L,T);x.fill();
+ for(let i=0;i<5;i++){const u=.18+i*.16;x.fillStyle='rgba(255,250,235,.95)';x.fillRect(W*u-W*.04,T*.35,W*.08,T*.22)}
+ g=x.createLinearGradient(0,B,0,Hh);g.addColorStop(0,'#9a7350');g.addColorStop(1,'#6e4c30');x.fillStyle=g;x.beginPath();x.moveTo(L,B);x.lineTo(R,B);x.lineTo(W,Hh);x.lineTo(0,Hh);x.fill();
+ x.strokeStyle='rgba(60,38,22,.35)';x.lineWidth=1;for(let i=-10;i<=10;i++){x.beginPath();x.moveTo(W/2+i*W*.04,B);x.lineTo(W/2+i*W*.11,Hh);x.stroke()}
+ x.fillStyle='#d8c7aa';x.beginPath();x.moveTo(0,0);x.lineTo(L,T);x.lineTo(L,B);x.lineTo(0,Hh);x.fill();x.beginPath();x.moveTo(W,0);x.lineTo(R,T);x.lineTo(R,B);x.lineTo(W,Hh);x.fill();
+ g=x.createLinearGradient(0,T,0,B);g.addColorStop(0,'#f0e3cc');g.addColorStop(1,'#e3d2b4');x.fillStyle=g;x.fillRect(L,T,R-L,B-T);
+ const plant=(px,py,sz)=>{x.fillStyle='#8a6a4c';x.fillRect(px-sz*.3,py-sz*.5,sz*.6,sz*.5);for(let i=0;i<14;i++){x.fillStyle=`hsl(${rnd(95,125)},40%,${rnd(22,36)}%)`;x.beginPath();x.ellipse(px+rnd(-sz*.6,sz*.6),py-sz*.6-rnd(0,sz*1.1),sz*.22,sz*.1,rnd(0,3),0,7);x.fill()}};
+ if(kind=='dine'){for(let i=0;i<4;i++){const cx=L+(R-L)*(.14+i*.24);x.strokeStyle='#3a3530';x.lineWidth=1.5;x.beginPath();x.moveTo(cx,T);x.lineTo(cx,T+Hh*.12);x.stroke();x.fillStyle='#f7e6b8';x.beginPath();x.ellipse(cx,T+Hh*.13,W*.018,Hh*.025,0,0,7);x.fill();
+   const ty=B+Hh*.1;x.fillStyle='#7a5434';x.beginPath();x.ellipse(cx,ty,W*.05,Hh*.03,0,0,7);x.fill();x.fillRect(cx-2,ty,4,Hh*.12);
+   x.fillStyle='#5b3d24';[-1,1].forEach(sd=>{x.fillRect(cx+sd*W*.06-W*.012,ty-Hh*.09,W*.024,Hh*.2)})}plant(L+W*.02,B+Hh*.05,Hh*.14);plant(R-W*.02,B+Hh*.05,Hh*.14)}
+ if(kind=='lounge'){x.fillStyle='#6f8f88';x.fillRect(L+(R-L)*.2,B-Hh*.12,(R-L)*.45,Hh*.16);x.fillStyle='#5f7d77';x.fillRect(L+(R-L)*.2,B-Hh*.2,(R-L)*.45,Hh*.1);x.fillStyle='#7a5434';x.fillRect(L+(R-L)*.3,B+Hh*.08,(R-L)*.25,Hh*.04);plant(R-W*.06,B+Hh*.02,Hh*.2);
+  x.fillStyle='#c9b48f';x.fillRect(L+(R-L)*.7,T+Hh*.08,(R-L)*.18,Hh*.16);x.strokeStyle='#8a7350';x.strokeRect(L+(R-L)*.7,T+Hh*.08,(R-L)*.18,Hh*.16)}
+ if(kind=='tower'){x.fillStyle='rgba(255,247,225,.9)';x.fillRect(W*.3,T*.4,W*.4,T*.25);x.fillStyle='rgba(20,30,40,.55)';x.fillRect(0,0,W,Hh)}
+ g=x.createLinearGradient(0,0,0,Hh);g.addColorStop(0,'rgba(150,185,215,.55)');g.addColorStop(.5,'rgba(120,150,180,.18)');g.addColorStop(1,'rgba(40,55,70,.25)');x.fillStyle=g;x.fillRect(0,0,W,Hh);
+ x.fillStyle='rgba(255,255,255,.12)';x.beginPath();x.moveTo(W*.15,Hh);x.lineTo(W*.45,0);x.lineTo(W*.55,0);x.lineTo(W*.25,Hh);x.fill();
+ return new THREE.MeshStandardMaterial({map:T2(c,1,1),roughness:.12,metalness:.25,envMapIntensity:.55,emissive:0x2a2014,emissiveIntensity:.25})};
+const INT_D=room(1024,300,'dine'),INT_L=room(640,360,'lounge'),INT_T=room(128,512,'tower');
+const pave=M(0xffffff,{map:T2(pvC,12,2),roughness:.9,bumpMap:T2(pvC,12,2,false),bumpScale:.015}),grass=M(0xffffff,{map:grassMap,roughness:1}),bark=M(0x5a4636,{roughness:.95}),wood=M(0xffffff,{map:T2(wdC,1,1),roughness:.6}),fabric=M(0xf2ede4,{roughness:.9,side:THREE.DoubleSide});
 const G=new THREE.Group();S.add(G);
 const box=(w,h,d,x,y,z,m,sh=true)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,y+h/2,z);b.castShadow=sh;b.receiveShadow=true;G.add(b);
- if(m===glass&&w>d&&h>.8){const L=new THREE.Mesh(new THREE.BoxGeometry(w+.26,.1,.34),white);L.position.set(x,y+h+.08,z);L.castShadow=true;G.add(L);[-1,1].forEach(q=>{const J=new THREE.Mesh(new THREE.BoxGeometry(.1,h+.1,.3),white);J.position.set(x+q*(w/2+.08),y+h/2,z);J.castShadow=true;G.add(J)})}
- if(m===glass){b.material=GV[(Math.random()*GV.length)|0];const f=.09,fr=new THREE.Mesh(new THREE.BoxGeometry(w>d?w+f*2:w*.6,h+f*2,w>d?d*.6:d+f*2),frame);fr.position.set(x,y+h/2,z);fr.receiveShadow=true;G.add(fr);
+ if((m===glass||m===INT_D||m===INT_L)&&w>d&&h>.8){const L=new THREE.Mesh(new THREE.BoxGeometry(w+.26,.1,.34),white);L.position.set(x,y+h+.08,z);L.castShadow=true;G.add(L);[-1,1].forEach(q=>{const J=new THREE.Mesh(new THREE.BoxGeometry(.1,h+.1,.3),white);J.position.set(x+q*(w/2+.08),y+h/2,z);J.castShadow=true;G.add(J)})}
+ if(m===glass||m===INT_D||m===INT_L){if(m===glass)b.material=GV[(Math.random()*GV.length)|0];const f=.09,fr=new THREE.Mesh(new THREE.BoxGeometry(w>d?w+f*2:w*.6,h+f*2,w>d?d*.6:d+f*2),frame);fr.position.set(x,y+h/2,z);fr.receiveShadow=true;G.add(fr);
   const sl=new THREE.Mesh(new THREE.BoxGeometry(w>d?w+.3:.35,.06,w>d?.35:d+.3),stone);sl.position.set(x,y-.03,z);sl.castShadow=true;G.add(sl);
-  if(w>d&&w>1.2){const m2=new THREE.Mesh(new THREE.BoxGeometry(.06,h,d+.04),frame);m2.position.set(x,y+h/2,z);G.add(m2)}}
+  if(w>d&&w>1.2){const m2=new THREE.Mesh(new THREE.BoxGeometry(.06,h,d+.04),frame);m2.position.set(x,y+h/2,z);G.add(m2)}
+  if(w>d&&w>2.5){const n=Math.round(w/1.4);for(let k=1;k<n;k++){const m3=new THREE.Mesh(new THREE.BoxGeometry(.05,h,d+.03),frame);m3.position.set(x-w/2+k*w/n,y+h/2,z);G.add(m3)}}
+  if(w>d&&h>1.8){const t=new THREE.Mesh(new THREE.BoxGeometry(w,.05,d+.03),frame);t.position.set(x,y+h*.82,z);G.add(t)}}
  return b};
 const brickBox=(w,h,d,x,y,z)=>box(w,h,d,x,y,z,brickMat(Math.max(w,d)/3,h/3));
 const roof=(w,d,x,y,z)=>box(w+.3,.35,d+.3,x,y,z,coping);
@@ -334,7 +373,7 @@ const win=(f,a,y,b,w,h)=>{const t=.12;if(f=='S')box(w,h,t,a,y,b,glass,false);els
 box(120,.06,10,0,0,15,road,false);box(70,.08,5,0,0,8,pave,false);
 for(let x=-55;x<60;x+=6)box(3,.02,.18,x,.07,15,M(0xeeeeee),false);
 // nízky kamenný múr pozdĺž chodníka
-box(48,.8,.45,0,0,6.2,stone);box(48.3,.08,.6,0,.8,6.2,M(0xbfb8ab));
+box(45,.8,.45,1.5,0,6.2,stone);box(45.3,.08,.6,1.5,.8,6.2,M(0xbfb8ab));
 
 // --- hlavná budova pri ulici: x −22..22, z −5..5, 2 podlažia ---
 const H1=3.6,H=7.2;
@@ -359,15 +398,15 @@ brickBox(3.4,3,.15,-13.2,H1+.3,-16.05);box(1.4,2.2,.12,-17.8,H1+.4,-16.08,glass,
 box(1.4,2.2,.12,-19.6,.2,-16.08,glass,false);box(3,2.4,.12,-14,.1,-16.08,glass,false);
 box(.12,2.2,1.4,-21.55,H1+.4,-12,glass,false);
 // spojovací nízky trakt a terasa
-box(6,H1,6,-8,0,-8,white);roof(6,6,-8,H1,-8);box(4.6,2.6,.12,-8,.1,-11.05,glass,false);
+box(6,H1,6,-8,0,-8,white);roof(6,6,-8,H1,-8);box(4.6,2.6,.12,-8,.1,-11.05,INT_L,false);
 // okrúhla tehlová veža v strede
 {const m=brickMat(6,2.8);const c=new THREE.Mesh(new THREE.CylinderGeometry(3.4,3.4,H+1.3,48),m);c.position.set(0,(H+1.3)/2,-8);c.castShadow=c.receiveShadow=true;G.add(c);
  const top=new THREE.Mesh(new THREE.CylinderGeometry(3.55,3.55,.35,48),coping);top.position.set(0,H+1.45,-8);G.add(top);
- for(let i=0;i<5;i++){const a=Math.PI/2+(i-2)*.42,s=new THREE.Mesh(new THREE.BoxGeometry(.75,H-.8,.12),glass);s.position.set(Math.cos(a)*3.42,H/2+.3,-8-Math.sin(a)*3.42);s.lookAt(0,H/2+.3,-8);G.add(s)}}
+ for(let i=0;i<5;i++){const a=Math.PI/2+(i-2)*.42,s=new THREE.Mesh(new THREE.BoxGeometry(.75,H-.8,.12),INT_T);s.position.set(Math.cos(a)*3.42,H/2+.3,-8-Math.sin(a)*3.42);s.lookAt(0,H/2+.3,-8);G.add(s)}}
 // pravé krídlo
 box(13,H,7,11.5,0,-8.5,white);roof(13,7,11.5,H,-8.5);
 for(let i=0;i<2;i++){const x=8.5+i*6;brickBox(2.2,2.9,.15,x,H1+.25,-12.03);[-1.75,1.75].forEach(o=>{box(1.3,2.1,.15,x+o,H1+.45,-12.05,glass,false);box(1.5,.9,.06,x+o,H1+.45,-12.25,railG,false)})}
-box(9,2.6,.12,11.5,.1,-12.06,glass,false);
+box(9,2.6,.12,11.5,.1,-12.06,INT_D,false);
 // zvyšok severnej fasády hlavnej budovy (okná)
 for(const x of [-6,5,18,-2.5])box(1.3,2.1,.12,x,H1+.45,-5.08,glass,false);
 // terasa pri veži
@@ -380,7 +419,16 @@ box(2.4,.08,26,0,0,-30,pave,false);box(40,.08,2.2,0,0,-24,pave,false);
 const bench=(x,z,r)=>{const g=new THREE.Group();const s=new THREE.Mesh(new THREE.BoxGeometry(1.8,.08,.5),wood);s.position.y=.45;const b=new THREE.Mesh(new THREE.BoxGeometry(1.8,.45,.06),wood);b.position.set(0,.72,-.24);g.add(s,b);[-.8,.8].forEach(o=>{const l=new THREE.Mesh(new THREE.BoxGeometry(.06,.45,.5),rail);l.position.set(o,.22,0);g.add(l)});g.position.set(x,0,z);g.rotation.y=r;g.traverse(m=>{if(m.isMesh){m.castShadow=true}});G.add(g)};
 bench(-5,-21,0);bench(5,-21,0);bench(-5,-27,Math.PI);bench(5,-27,Math.PI);bench(-15,-26,Math.PI/2);
 // stolíky so slnečníkmi na terase
-[-7,7].forEach(x=>{box(.9,.75,.9,x,0,-15,wood);const u=new THREE.Mesh(new THREE.ConeGeometry(1.6,.55,24,1,true),fabric);u.position.set(x,2.6,-15);u.castShadow=true;G.add(u);box(.06,2.4,.06,x,0,-15,rail)});
+const alu=M(0x3a3d40,{metalness:.7,roughness:.35});
+const cyl=(rt,rb,h,x,y,z,m,seg=24)=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),m);c.position.set(x,y+h/2,z);c.castShadow=true;c.receiveShadow=true;G.add(c);return c};
+const chairAt=(x,z,ry)=>{const g=new THREE.Group(),a=(w,h,d,px,py,pz,m)=>{const k=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);k.position.set(px,py,pz);k.castShadow=true;g.add(k)};
+ a(.46,.04,.44,0,.46,0,wood);a(.46,.34,.03,0,.72,-.21,wood);[[-.2,-.19],[.2,-.19],[-.2,.19],[.2,.19]].forEach(q=>a(.025,.46,.025,q[0],.23,q[1],alu));a(.025,.36,.025,-.2,.66,-.21,alu);a(.025,.36,.025,.2,.66,-.21,alu);
+ g.position.set(x,0,z);g.rotation.y=ry;G.add(g)};
+[-7,7].forEach(x=>{cyl(.55,.55,.04,x,.72,-15,wood,32);cyl(.04,.05,.72,x,0,-15,alu);cyl(.28,.3,.03,x,0,-15,alu);
+ [[0,-.85,0],[0,.85,Math.PI],[-.85,0,Math.PI/2],[.85,0,-Math.PI/2]].forEach(q=>chairAt(x+q[0],-15+q[1],q[2]));
+ const u=new THREE.Mesh(new THREE.ConeGeometry(1.7,.5,8,1,true),fabric);u.position.set(x,2.55,-15);u.castShadow=true;G.add(u);
+ for(let k=0;k<8;k++){const a=k/8*Math.PI*2+Math.PI/8,rb=new THREE.Mesh(new THREE.BoxGeometry(.02,.02,1.72),alu);rb.position.set(x+Math.cos(a)*.84,2.55,-15+Math.sin(a)*.84);rb.lookAt(x,2.8,-15);G.add(rb)}
+ cyl(.025,.025,2.75,x,0,-15,alu);cyl(.3,.3,.08,x,0,-15.0001,M(0x45484b,{roughness:.6}))});
 // stromy
 const CR=[];const LV=[0x2c5420,0x355f24,0x3f6b2a,0x27491c,0x48762f].map(c=>M(c,{roughness:.95}));
 const blob=(r)=>{const g=new THREE.SphereGeometry(r,18,14),p=g.attributes.position;for(let i=0;i<p.count;i++){const v=new THREE.Vector3().fromBufferAttribute(p,i),n=1+.16*Math.sin(v.x*3.1+v.y*2.3)*Math.cos(v.z*2.7)+rnd(-.06,.06);v.multiplyScalar(n);p.setXYZ(i,v.x,v.y,v.z)}g.computeVertexNormals();return g};
@@ -391,18 +439,46 @@ const tree=(x,z,s=1,round=true)=>{const h=(round?2.2:3)*s,t=new THREE.Mesh(new T
 [[-38,-34],[36,-30]].forEach(p=>tree(p[0],p[1],.8));
 
 
-[[-7.9,-15],[-6.1,-15],[6.1,-15],[7.9,-15]].forEach(q=>{box(.46,.45,.46,q[0],0,q[1],wood);box(.46,.5,.05,q[0]+(q[0]%2?0:0),.45,q[1]-.2,wood)});
 // kľúčové pohľady: kamera vždy kolmo na fasádu, vodorovne [x, výška, z kamery, z cieľa]
-const K=[[0,3.6,-74,-8],[8,4.5,-64,-8],[-19,3.2,-40,-8],[-17,2.6,30,5],[-7,4.2,-44,-8],[18,3.2,-40,-8],[-8,2.4,-62,-10],[10,4.2,50,0]];
+const K=[[0,3.6,-74,-8],[-8,4.5,-64,-8],[-3.8,1.7,-20.4,-13],[-22.4,2.6,21,5],[5.5,4.4,-32,-8],[8,2.1,-27,-12],[-1,1.7,-37,-10],[10,4.2,50,0]];
 
 box(120,.08,3,0,0,21.5,pave,false);box(120,.16,.22,0,0,23.1,stone);
+// pruhy po kosení
+{const c=cnv(64,64),x=c.getContext('2d');x.fillStyle='rgba(255,255,240,.07)';x.fillRect(0,0,32,64);x.fillStyle='rgba(0,20,0,.06)';x.fillRect(32,0,32,64);const t=T2(c,14,1,false);t.magFilter=THREE.LinearFilter;
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(84,56),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(0,.03,-48);m.renderOrder=1;S.add(m)}
 // obrubníky a lampy
 box(120,.16,.22,0,0,10.1,stone);box(120,.16,.22,0,0,19.9,stone);
 for(let x=-42;x<=42;x+=14){box(.14,5.6,.14,x,0,9.6,rail);box(.1,.1,1.2,x,5.5,9.1,rail);const L=new THREE.Mesh(new THREE.BoxGeometry(.5,.12,.3),M(0xf4f1ea,{emissive:0x222018}));L.position.set(x,5.5,8.5);G.add(L)}
+// detaily budovy: zvody, vstup, nápis, svietidlá, piktogram bezbariérovosti
+{const pipe=M(0x55595e,{roughness:.5,metalness:.5});const dp=(x,z,h)=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,h,10),pipe);c.position.set(x,h/2,z);c.castShadow=true;G.add(c);const t=new THREE.Mesh(new THREE.BoxGeometry(.18,.12,.18),pipe);t.position.set(x,h-.1,z);G.add(t)};
+ [[-21.75,5.25,7.2],[21.75,5.25,7.2],[-21.75,-5.25,7.2],[21.75,-5.25,7.2],[-10.35,-16.25,7.8],[18.15,-12.25,7.2],[4.85,-12.25,7.2],[-29.9,5.4,7.6]].forEach(q=>dp(...q));
+ const txt=(t,w,h,f,col)=>{const c=cnv(1024,256),x=c.getContext('2d');x.fillStyle=col;x.font=f;x.textAlign='center';x.textBaseline='middle';x.fillText(t,512,128);const m=new THREE.MeshStandardMaterial({map:T2(c,1,1),transparent:true,roughness:.4,metalness:.3});return new THREE.Mesh(new THREE.PlaneGeometry(w,h),m)};
+ const sg=txt('SECURA VITA',4.2,1.05,'500 150px Georgia,serif','#f4efe6');sg.position.set(-26,3.75,5.25);G.add(sg);
+ const sg2=txt('denný stacionár',3,.75,'400 96px Georgia,serif','#e9dcc4');sg2.position.set(-26,3.2,5.25);G.add(sg2);
+ const st=M(0xc9ccd0,{metalness:.8,roughness:.25});box(.04,1.1,.06,-23.55,.6,5.38,st);box(.04,1.1,.06,-24.45,.6,5.38,st);
+ box(2.2,.025,1.4,-24,0,6.05,M(0x2a2a2a,{roughness:1}),false);
+ const lamp=M(0xfff3d6,{emissive:0xffd9a0,emissiveIntensity:.6,roughness:.4}),lh=M(0x2f3236,{metalness:.5,roughness:.4});[-25.25,-22.75].forEach(x=>{box(.16,.34,.14,x,2.05,5.32,lh);box(.1,.24,.02,x,2.1,5.4,lamp,false)});
+ {const c=cnv(128,128),x=c.getContext('2d');x.fillStyle='#1f5fb4';x.fillRect(0,0,128,128);x.strokeStyle='#fff';x.fillStyle='#fff';x.lineWidth=9;x.lineCap='round';x.beginPath();x.arc(62,28,9,0,7);x.fill();x.beginPath();x.moveTo(60,42);x.lineTo(58,74);x.lineTo(84,74);x.lineTo(96,100);x.stroke();x.beginPath();x.moveTo(59,56);x.lineTo(80,56);x.stroke();x.beginPath();x.arc(58,86,26,-2.3,1.2);x.stroke();
+  const pl=new THREE.Mesh(new THREE.PlaneGeometry(.32,.32),new THREE.MeshStandardMaterial({map:T2(c,1,1),roughness:.5}));pl.position.set(-22.55,1.4,5.27);G.add(pl)}
+ [[-13.2,-16.3],[-18.8,-16.3],[8.5,-12.3],[14.5,-12.3],[-3.8,-11.4],[3.8,-11.4]].forEach(q=>{box(.14,.3,.12,q[0],2.9,q[1]-.02,lh);box(.08,.2,.02,q[0],2.95,q[1]-.09,lamp,false)});
+}
+// kvetinové záhony, kvetináče pri vstupe, obruby trávnika
+{const soil=M(0x4a3626,{roughness:1}),steel=M(0x5a5d60,{metalness:.6,roughness:.5});
+ const beds=[[-7,-18.1,9,.9],[7,-18.1,9,.9],[-15.6,-17,8,.8],[11.5,-13.3,10,.8],[-26,6.0,3.2,.0]];
+ beds.forEach(b=>{if(!b[3])return;box(b[2],.06,b[3],b[0],0,b[1],soil,false);box(b[2]+.08,.12,.03,b[0],0,b[1]+b[3]/2,steel,false);box(b[2]+.08,.12,.03,b[0],0,b[1]-b[3]/2,steel,false)});
+ const FC=[0x8e6bbf,0xa07ad0,0xf2f0e8,0xf3c94c,0xe58fb0,0xd94f5c];let n=0;beds.forEach(b=>n+=b[3]?Math.round(b[2]*b[3]*70):0);
+ const fm=new THREE.InstancedMesh(new THREE.SphereGeometry(.07,6,5),new THREE.MeshStandardMaterial({roughness:.8}),n),gm=new THREE.InstancedMesh(new THREE.ConeGeometry(.12,.32,5),M(0x3f6b2a,{roughness:.9}),n),o=new THREE.Object3D(),col=new THREE.Color();let k=0;
+ beds.forEach((b,bi)=>{if(!b[3])return;const m=Math.round(b[2]*b[3]*70),pal=bi%2?[0,1,2]:[3,4,5,2];for(let i=0;i<m;i++){const x=b[0]+rnd(-b[2]/2+.1,b[2]/2-.1),z=b[1]+rnd(-b[3]/2+.08,b[3]/2-.08),h=rnd(.22,.45);
+  o.position.set(x,h/2,z);o.rotation.set(0,rnd(0,6),0);o.scale.set(1,h/.32,1);o.updateMatrix();gm.setMatrixAt(k,o.matrix);
+  o.position.set(x,h,z);o.scale.setScalar(rnd(.8,1.3));o.updateMatrix();fm.setMatrixAt(k,o.matrix);col.set(FC[pal[(Math.random()*pal.length)|0]]).convertSRGBToLinear();fm.setColorAt(k,col);k++}});
+ fm.castShadow=gm.castShadow=true;G.add(gm);G.add(fm);
+ // kvetináče pri vstupe
+ const conc=M(0xb9b4aa,{roughness:.9});[[-21.2,6.3],[-26.9,6.3]].forEach(q=>{box(.9,.6,.9,q[0],0,q[1],conc);box(.8,.04,.8,q[0],.6,q[1],soil,false);CR.push([new THREE.Vector3(q[0],1.05,q[1]),.5])});
+}
 // živé ploty z lístia a sokle budov
 {const core=M(0x22401a,{roughness:1});const hd=(x0,z0,x1,z1)=>{const L=Math.hypot(x1-x0,z1-z0),n=Math.ceil(L/.7);box(Math.abs(x1-x0)+.5,.75,Math.abs(z1-z0)+.5,(x0+x1)/2,0,(z0+z1)/2,core);for(let i=0;i<=n;i++){const t=i/n;CR.push([new THREE.Vector3(x0+(x1-x0)*t,.5,z0+(z1-z0)*t),rnd(.42,.55)])}};
- hd(-15.5,-18,-6.5,-18);hd(6.5,-18,15.5,-18);hd(-24.5,-16.5,-24.5,-31.5);
- const pl=M(0x8f8b84,{roughness:.95});[[-26,0,8,10.4],[-16,-10.5,11,11],[-8,-8,6,6],[11.5,-8.5,13,7]].forEach(f=>box(f[2]+.08,.38,f[3]+.08,f[0],0,f[1],pl));
+ hd(-28,-19,-21,-19);hd(21,-19,28,-19);hd(-24.5,-16.5,-24.5,-31.5);
+ const pl=M(0xffffff,{map:T2(coC,4,.5),roughness:.95,bumpMap:T2(coC,4,.5,false),bumpScale:.02});[[-26,0,8,10.4],[-16,-10.5,11,11],[-8,-8,6,6],[11.5,-8.5,13,7]].forEach(f=>box(f[2]+.08,.38,f[3]+.08,f[0],0,f[1],pl));
  const tp=new THREE.Mesh(new THREE.CylinderGeometry(3.45,3.45,.38,48),pl);tp.position.set(0,.19,-8);tp.receiveShadow=true;G.add(tp)}
 // listy korún: inštancované karty s priesvitnosťou
 const lc=cnv(256,256);{const x=lc.getContext('2d');for(let i=0;i<70;i++){const X=rnd(20,236),Y=rnd(20,236),a=rnd(0,7),l=rnd(14,26);x.save();x.translate(X,Y);x.rotate(a);x.fillStyle=`hsl(${rnd(85,110)},${rnd(35,55)}%,${rnd(22,40)}%)`;x.beginPath();x.ellipse(0,0,l,l*.42,0,0,7);x.fill();x.strokeStyle='rgba(0,0,0,.25)';x.lineWidth=1;x.beginPath();x.moveTo(-l,0);x.lineTo(l,0);x.stroke();x.restore()}}
