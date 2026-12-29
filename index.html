@@ -385,7 +385,7 @@ const tree=(x,z,s=1,round=true)=>{const h=(round?2.2:3)*s,t=new THREE.Mesh(new T
 
 [[-7.9,-15],[-6.1,-15],[6.1,-15],[7.9,-15]].forEach(q=>{box(.46,.45,.46,q[0],0,q[1],wood);box(.46,.5,.05,q[0]+(q[0]%2?0:0),.45,q[1]-.2,wood)});
 // kľúčové pohľady: kamera vždy kolmo na fasádu, vodorovne [x, výška, z kamery, z cieľa]
-const K=[[0,14,-100,-8],[8,4.5,-64,-8],[-19,3.2,-40,-8],[-17,2.6,30,5],[-7,4.2,-44,-8],[18,3.2,-40,-8],[-8,2.4,-62,-10],[10,4.6,76,0]];
+const K=[[0,3.6,-74,-8],[8,4.5,-64,-8],[-19,3.2,-40,-8],[-17,2.6,30,5],[-7,4.2,-44,-8],[18,3.2,-40,-8],[-8,2.4,-62,-10],[10,4.6,76,0]];
 
 // obrubníky a lampy
 box(120,.16,.22,0,0,10.1,stone);box(120,.16,.22,0,0,19.9,stone);
@@ -424,6 +424,7 @@ const put=k=>{cam.position.set(k[0],k[1],k[2]);tgt.set(k[0],k[1],k[3]);cam.lookA
 const pose=p=>{const i=Math.min(N-2,Math.floor(p)),f=sm(p-i),A=K[i],B=K[i+1],flip=Math.sign(A[2]-A[3])!=Math.sign(B[2]-B[3]);
  if(flip){const k=f<.5?A:B,e=f<.5?f*2:(1-f)*2,dz=(k[2]-k[3])*(1+.12*e);put([k[0],k[1],k[3]+dz,k[3]]);fade.style.opacity=Math.min(1,e*1.4)}
  else{put(A.map((v,j)=>v+(B[j]-v)*f));fade.style.opacity=0}
+ {const W=cv.clientWidth,H=cv.clientHeight,r0=Math.min(H*.34,W*.42),d=Math.max(0,.5*H-.6*r0)*(1-sm(Math.min(1,p)));if(d>.5)cam.setViewOffset(W,H,0,-d,W,H);else if(cam.view&&cam.view.enabled)cam.clearViewOffset()}
  const n=Math.round(p);dots.forEach((d,j)=>d.classList.toggle('on',j==n))};
 const loop=t=>{requestAnimationFrame(loop);if(!vis)return;
  const k=reduce?1:.09;cur+=(prog-cur)*k;if(Math.abs(prog-cur)<.0005)cur=prog;
