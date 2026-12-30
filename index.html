@@ -54,9 +54,22 @@ button,input,textarea{font:inherit;color:inherit}:focus-visible{outline:3px soli
 .facts{justify-content:center;gap:6px;margin:12px 0 0}.facts li{font-size:12.5px;padding:4px 10px}.h0 .btn{margin-top:16px;padding:12px 22px;font-size:16px}}
 @media(max-width:600px) and (max-height:760px){.facts li:nth-child(2){display:none}}
 @media(max-width:350px){.top .mark img{height:26px}.h0{padding-top:72px}.h0 h1{font-size:38px}.h0 p{font-size:15px}.h0 .st{font-size:12px;padding:5px 12px}}
+
+/* zlaté 3D ikony v štýle loga */
+.ic{background:radial-gradient(circle at 50% 42%,#fffdf8 0,#f7efe2 62%,#efe2cc 100%);border-radius:50%;box-shadow:0 14px 30px rgba(120,82,28,.14),inset 0 1px 0 #fff,inset 0 -6px 14px rgba(185,133,53,.10)}
+.ic svg,.si svg{overflow:visible;filter:drop-shadow(0 3px 2px rgba(120,80,20,.35)) drop-shadow(0 8px 10px rgba(150,100,30,.18))}
+.ic svg{width:56%;height:56%}
+.gold3d .base{stroke:url(#gold);stroke-width:2.1}
+.gold3d .hl{stroke:url(#goldHL);stroke-width:.7;transform:translate(-.35px,-.4px)}
+.ic,.si{color:#b07a26}
+#goldsh{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(90% 75% at 85% 6%,rgba(255,205,120,.34),rgba(235,165,70,.12) 45%,rgba(200,130,40,0) 72%),radial-gradient(60% 50% at 10% 100%,rgba(214,150,60,.10),transparent 70%);transition:opacity .4s linear;z-index:1}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="gold" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fbe9b7"/><stop offset=".28" stop-color="#e2b35a"/><stop offset=".52" stop-color="#b07a26"/><stop offset=".72" stop-color="#e9c47c"/><stop offset="1" stop-color="#8d5c18"/></linearGradient>
+<linearGradient id="goldHL" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fffaf0" stop-opacity=".95"/><stop offset=".5" stop-color="#fff3d6" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs></svg>
 
 <style>
 .top{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);padding-inline:var(--pad);display:flex;align-items:center;gap:28px;height:70px}
@@ -324,14 +337,15 @@ addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()}
 {
 if(window.THREE){
 const $=i=>document.getElementById(i),cv=$('c3');
-const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
-R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const LOW=/Android/i.test(navigator.userAgent)||(navigator.deviceMemory||8)<=4||(navigator.hardwareConcurrency||8)<=4||(innerWidth<700&&!/iPhone|iPad/.test(navigator.userAgent));
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:!LOW,powerPreference:LOW?'low-power':'high-performance'});
+R.setPixelRatio(LOW?Math.min(devicePixelRatio,1):Math.min(devicePixelRatio,innerWidth<700?1.5:2));R.shadowMap.enabled=true;R.shadowMap.type=LOW?THREE.PCFShadowMap:THREE.PCFSoftShadowMap;R.shadowMap.autoUpdate=!LOW;
 R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.56;
 const S=new THREE.Scene();
 S.fog=new THREE.Fog(0xc9dbe6,120,420);
 const cam=new THREE.PerspectiveCamera(30,1,.3,3000);
 const hemi=new THREE.HemisphereLight(0xcfe3ff,0x5d6b48,.35);S.add(hemi);
-const sun=new THREE.DirectionalLight(0xffeed6,3.8);sun.position.set(-62,40,-30);sun.castShadow=true;sun.shadow.mapSize.set(innerWidth<700?2048:4096,innerWidth<700?2048:4096);const sc=sun.shadow.camera;sc.left=-60;sc.right=60;sc.top=60;sc.bottom=-60;sc.far=170;sun.shadow.bias=-.0003;sun.shadow.normalBias=.03;sun.shadow.radius=3;S.add(sun);{const f=new THREE.DirectionalLight(0xdfe9ff,.9);f.position.set(30,25,60);S.add(f)}
+const sun=new THREE.DirectionalLight(0xffeed6,3.8);sun.position.set(-62,40,-30);sun.castShadow=true;sun.shadow.mapSize.set(LOW?1024:innerWidth<700?2048:4096,LOW?1024:innerWidth<700?2048:4096);const sc=sun.shadow.camera;sc.left=-60;sc.right=60;sc.top=60;sc.bottom=-60;sc.far=170;sun.shadow.bias=-.0003;sun.shadow.normalBias=.03;sun.shadow.radius=3;S.add(sun);{const f=new THREE.DirectionalLight(0xdfe9ff,.9);f.position.set(30,25,60);S.add(f)}
 if(THREE.Sky){const sd=sun.position.clone().normalize(),mk=()=>{const k=new THREE.Sky();k.scale.setScalar(2000);const u=k.material.uniforms;u.turbidity.value=1.6;u.rayleigh.value=4.2;u.mieCoefficient.value=.0015;u.mieDirectionalG.value=.8;u.sunPosition.value.copy(sd);return k};
  const es=new THREE.Scene(),esk=mk();es.add(esk);const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(es).texture;
  window.envAt=d=>{esk.material.uniforms.sunPosition.value.copy(d);const old=S.environment;S.environment=pm.fromScene(es).texture;old&&old.dispose()}}
@@ -528,6 +542,7 @@ for(let p=0;p<46;p++){let cx,cz;do{cx=rnd(-55,55);cz=Math.random()<.75?rnd(-85,-
 [[-30,-20],[-34,-8],[29,-21],[31,-6],[38,-36],[-42,-30]].forEach(t=>{for(let i=0;i<14;i++){const a=rnd(0,6.28),rr=rnd(1,3);addS(6+((Math.random()*3)|0),t[0]+Math.cos(a)*rr,t[1]+Math.sin(a)*rr,rnd(.9,1.4),rnd(.6,.95))}});
 // popri živých plotoch
 [[-28,-21],[21,28]].forEach(([a,b])=>{for(let x=a;x<=b;x+=.45)addS([0,3,1][(Math.random()*3)|0],x,-19.75+rnd(-.15,.15),rnd(.5,.7),rnd(.45,.6))});
+if(LOW)SP.forEach((L,ti)=>{SP[ti]=L.filter((_,k)=>k%2==0)});
 {const geo=new THREE.PlaneGeometry(1,1);geo.translate(0,.5,0);const o=new THREE.Object3D();
  SP.forEach((L,ti)=>{if(!L.length)return;const im=new THREE.InstancedMesh(geo,sprMats[ti],L.length),col=new THREE.Color();
   L.forEach((q,k)=>{o.position.set(q[0],0,q[1]);o.rotation.set(0,rnd(-.35,.35),0);o.scale.set(q[2]*(Math.random()<.5?-1:1),q[3],1);o.updateMatrix();im.setMatrixAt(k,o.matrix);const v=rnd(.88,1.1);col.setRGB(v,v,v*rnd(.92,1));im.setColorAt(k,col)});
@@ -537,6 +552,17 @@ const BF=[0,1,2].map(k=>{const c=cnv(96,48),x=c.getContext('2d');x.fillStyle='#2
 const BIRDS=[];for(let f=0;f<3;f++){const cx=rnd(-20,20),cz=rnd(-15,5),R=rnd(30,52),alt=rnd(13,22),sp=rnd(.05,.09)*(f%2?1:-1),ph=rnd(0,6);for(let i=0;i<5+f*2;i++){const m=new THREE.SpriteMaterial({map:BF[0],fog:false,depthWrite:false,transparent:true});const s=new THREE.Sprite(m);const k=rnd(.55,.85);s.scale.set(k,k*.5,1);S.add(s);BIRDS.push({s,m,cx,cz,R:R+rnd(-4,4),alt:alt+rnd(-1.5,1.5),sp,ph:ph+i*.05+rnd(0,.04),off:rnd(-2,2),fl:rnd(8,12),fp:rnd(0,6)})}}
 const SPAR=[];{const sp=(c=>{const x=c.getContext('2d');x.fillStyle='#7a5a3c';x.beginPath();x.ellipse(34,38,15,10,-.25,0,7);x.fill();x.fillStyle='#5b3f28';x.beginPath();x.ellipse(28,36,12,6,-.35,0,7);x.fill();x.fillStyle='#8d6b4a';x.beginPath();x.arc(48,28,8,0,7);x.fill();x.fillStyle='#d9cbb5';x.beginPath();x.ellipse(38,44,9,5,-.2,0,7);x.fill();x.fillStyle='#3a2a1c';x.beginPath();x.moveTo(18,40);x.lineTo(5,34);x.lineTo(8,42);x.fill();x.fillStyle='#2a2a2a';x.beginPath();x.moveTo(55,28);x.lineTo(61,30);x.lineTo(55,31);x.fill();x.fillStyle='#111';x.beginPath();x.arc(50,26,1.6,0,7);x.fill();x.strokeStyle='#3b2b1d';x.lineWidth=2;x.beginPath();x.moveTo(32,47);x.lineTo(31,56);x.moveTo(38,47);x.lineTo(38,56);x.stroke();return T2(c,1,1)})(cnv(64,64));
  [[-5.3,.98,-21.2],[-4.6,.98,-21.2],[5.4,.98,-21.2],[5,.98,-27.25],[-7.3,.76,-15],[-21.2,.66,6.3],[-14,5.62,9.6],[14,5.62,9.6],[-.3,.47,-21.05]].forEach((q,i)=>{const m=new THREE.SpriteMaterial({map:sp});const s=new THREE.Sprite(m);s.center.set(.5,.12);s.position.set(...q);s.scale.set(.26,.26,1);S.add(s);SPAR.push({s,m,y:q[1],ph:rnd(0,20),d:Math.random()<.5?1:-1})})}
+
+// ===== zlatý nádych: žiara slnka a vznášajúce sa zlaté čiastočky (v niektorých kapitolách) =====
+const GL={};{const c=cnv(256,256),x=c.getContext('2d'),g=x.createRadialGradient(128,128,0,128,128,128);g.addColorStop(0,'rgba(255,236,190,1)');g.addColorStop(.18,'rgba(255,205,120,.75)');g.addColorStop(.5,'rgba(230,160,60,.22)');g.addColorStop(1,'rgba(200,130,40,0)');x.fillStyle=g;x.fillRect(0,0,256,256);const t=T2(c,1,1);
+ GL.flare=new THREE.Sprite(new THREE.SpriteMaterial({map:t,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false,transparent:true,opacity:0,fog:false}));GL.flare.renderOrder=999;S.add(GL.flare);
+ const d=cnv(64,64),dx=d.getContext('2d'),dg=dx.createRadialGradient(32,32,0,32,32,32);dg.addColorStop(0,'rgba(255,240,200,1)');dg.addColorStop(.35,'rgba(240,190,100,.8)');dg.addColorStop(1,'rgba(220,150,50,0)');dx.fillStyle=dg;dx.fillRect(0,0,64,64);
+ const n=LOW?60:180,pos=new Float32Array(n*3),sd=new Float32Array(n);for(let i=0;i<n;i++){pos[i*3]=rnd(-14,14);pos[i*3+1]=rnd(-5,7);pos[i*3+2]=rnd(-12,-3);sd[i]=Math.random()*100}
+ const g2=new THREE.BufferGeometry();g2.setAttribute('position',new THREE.BufferAttribute(pos,3));GL.seed=sd;GL.base=pos.slice();
+ GL.dust=new THREE.Points(g2,new THREE.PointsMaterial({map:T2(d,1,1),size:LOW?.42:.34,sizeAttenuation:true,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));GL.dust.frustumCulled=false;cam.add(GL.dust);S.add(cam)}
+// kapitoly so zlatým nádychom: úvod, prístup, rodinná atmosféra, otvorenie
+window.__LOW=LOW;const goldEl=document.createElement('div');goldEl.id='goldsh';(cv.parentNode||document.body).appendChild(goldEl);let goldLast=-1;
+const GOLDW=c=>Math.max(0,...[0,3,5,7].map(k=>1-Math.min(1,Math.abs(c-k)*1.1)));
 // kľúčové pohľady: kamera vždy kolmo na fasádu, vodorovne [x, výška, z kamery, z cieľa]
 const K=[[0,3.6,-74,-8],[-8,4.5,-64,-8],[-3.8,1.7,-20.4,-13],[-22.4,2.6,21,5],[5.5,4.4,-32,-8],[8,2.1,-27,-12],[-1,1.7,-37,-10],[10,4.2,50,0]];
 
@@ -598,7 +624,7 @@ const leafT=T2(lc,1,1),leafM=new THREE.MeshStandardMaterial({map:leafT,alphaTest
 const gc=cnv(128,128);{const x=gc.getContext('2d');for(let i=0;i<46;i++){const X=rnd(8,120),h=rnd(50,122);x.strokeStyle=`hsl(${rnd(88,98)},${rnd(40,48)}%,${rnd(35,41)}%)`;x.lineWidth=rnd(2,4);x.beginPath();x.moveTo(X,128);x.quadraticCurveTo(X+rnd(-10,10),128-h/2,X+rnd(-18,18),128-h);x.stroke()}}
 {const gT=T2(gc,1,1),gM=new THREE.MeshStandardMaterial({map:gT,alphaTest:.45,side:THREE.DoubleSide,roughness:1}),geo=new THREE.PlaneGeometry(.55,.16);geo.translate(0,.08,0);
  const ok=(x,z)=>{if(z>-18.7&&z<6.6&&x>-31&&x<30)return false;if(z>5&&z<23.3)return false;if(Math.abs(x)<1.75&&z<-14&&z>-44)return false;if(Math.abs(z+24)<1.55&&Math.abs(x)<21)return false;return true};windify(gM,.06,.16,false);
- const N2=innerWidth<700?34000:72000,im=new THREE.InstancedMesh(geo,gM,N2),o=new THREE.Object3D(),col=new THREE.Color();let k=0;
+ const N2=LOW?14000:innerWidth<700?34000:72000,im=new THREE.InstancedMesh(geo,gM,N2),o=new THREE.Object3D(),col=new THREE.Color();let k=0;
  while(k<N2){const side=Math.random()<.7,x=rnd(-60,60),z=side?rnd(-90,-12):rnd(21,90);if(!ok(x,z))continue;o.position.set(x,0,z);o.rotation.set(0,rnd(0,6.3),0);o.scale.set(rnd(.7,1.4),rnd(.6,1.5),1);o.updateMatrix();im.setMatrixAt(k,o.matrix);const g=rnd(1.2,1.6),y=rnd(.94,1.1);col.setRGB(g*y,g*1.04,g*.88);im.setColorAt(k++,col)}
  im.receiveShadow=true;G.add(im)}
 const CL=[];
@@ -634,15 +660,17 @@ const day=t=>{if(Math.abs(t-lastD)<.004)return;lastD=t;const az=t*Math.PI;
  drawSky(...[0,1,2,3].map(i=>'#'+C3(SKY[0][i],SKY[1][i],SKY[2][i],t).getHexString()));skyT.needsUpdate=true;
  S.fog.color.copy(C3(0xe9dccb,0xc9dbe6,0xeed6b8,t));
  const ct=C3(0xfff0e0,0xffffff,0xffe6c8,t);CL.forEach(c=>c.material.color.copy(ct));
- if(window.envAt&&Math.abs(t-lastE)>.1){lastE=t;envAt(sd.copy(sun.position).normalize())}};
-const loop=t=>{requestAnimationFrame(loop);const dt=Math.min(.1,(t-lt)/1000)||0;lt=t;if(!vis)return;
- const k=reduce?1:.09;cur+=(prog-cur)*k;if(Math.abs(prog-cur)<.0005)cur=prog;
+ if(window.envAt&&Math.abs(t-lastE)>(LOW?.34:.1)){lastE=t;envAt(sd.copy(sun.position).normalize())}};
+let skip=0;const loop=t=>{requestAnimationFrame(loop);if(LOW&&(skip^=1))return;const dt=Math.min(.1,(t-lt)/1000)||0;lt=t;if(!vis)return;
+ const k=reduce?1:1-Math.exp(-dt*5.6);cur+=(prog-cur)*k;if(Math.abs(prog-cur)<.0005)cur=prog;
  if(!reduce)CL.forEach(c=>{c.position.x+=c.userData.v*dt*6;if(c.position.x>900)c.position.x=-900});
  day(cur/(N-1));WU.value=t/1000;const T=t/1000;
  BIRDS.forEach(b=>{const a=b.ph+T*b.sp;b.s.position.set(b.cx+Math.cos(a)*b.R+b.off,b.alt+Math.sin(T*.7+b.fp)*.8,b.cz+Math.sin(a)*b.R);const f=reduce?1:[0,1,2,1][Math.floor(T*b.fl+b.fp)%4];b.m.map=BF[f]});
  SPAR.forEach(p=>{const c=(T+p.ph)%6;p.s.position.y=p.y+(c<.35?Math.sin(c/.35*Math.PI)*.12:0);p.m.rotation=(c>2&&c<2.5)?-.5:0;if(c<.02)p.d*=-1;p.s.scale.x=.26*p.d});
+ {const w=GOLDW(cur)*(.55+.45*(cur/(N-1)));GL.dust.material.opacity=w*.9;{const o=Math.round(w*100)/100;if(o!==goldLast){goldLast=o;goldEl.style.opacity=o}}const P=GL.dust.geometry.attributes.position.array;if(w>0.01&&!reduce){for(let i=0;i<GL.seed.length;i++){const s=GL.seed[i];P[i*3]=GL.base[i*3]+Math.sin(T*.25+s)*.8;P[i*3+1]=GL.base[i*3+1]+((T*.18+s)%12)-6+Math.sin(T*.6+s)*.2}GL.dust.geometry.attributes.position.needsUpdate=true}
+ const sp=sun.position.clone().normalize().multiplyScalar(400).add(cam.position),v=sp.clone().project(cam),on=v.z<1&&Math.abs(v.x)<1.4&&Math.abs(v.y)<1.4;GL.flare.position.copy(sp);GL.flare.scale.setScalar(160);GL.flare.material.opacity=on?(.12+.35*w):0}
  if(window.signHalo)signHalo.opacity=.35+.45*(cur/(N-1));
- pose(cur);R.render(S,cam)};
+ if(LOW)R.shadowMap.needsUpdate=Math.abs(prog-cur)>.0006||lastD<0||T<3;pose(cur);R.render(S,cam)};
 size();cur=prog;requestAnimationFrame(loop);
 }
 }
@@ -658,5 +686,6 @@ new MutationObserver(sync).observe(m,{attributes:true,subtree:true,attributeFilt
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script>{const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{threshold:.35});document.querySelectorAll('.ppl').forEach(i=>io.observe(i))}</script>
+<script>document.querySelectorAll('.ic svg,.si svg').forEach(v=>{const b=document.createElementNS('http://www.w3.org/2000/svg','g');b.setAttribute('class','base');while(v.firstChild)b.appendChild(v.firstChild);const h=b.cloneNode(true);h.setAttribute('class','hl');v.append(b,h);v.classList.add('gold3d');v.removeAttribute('stroke-width')})</script>
 </body>
 </html>
