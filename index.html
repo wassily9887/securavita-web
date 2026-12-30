@@ -534,8 +534,8 @@ const addS=(type,x,z,w,h)=>SP[type].push([x,z,w,h]);
 // záhony pri terase: husto, viac vrstiev
 [[-7,-18.1,9,.9],[7,-18.1,9,.9],[-15.6,-17,8,.8],[11.5,-13.3,10,.8]].forEach((b,bi)=>{const pal=bi%2?[0,1,5,3]:[2,3,4,1];const n=Math.round(b[2]*b[3]*26);for(let i=0;i<n;i++)addS(pal[(Math.random()*pal.length)|0],b[0]+rnd(-b[2]/2+.15,b[2]/2-.15),b[1]+rnd(-b[3]/2+.05,b[3]/2-.05),rnd(.5,.75),rnd(.42,.62))});
 // kríky pozdĺž fasád a v kvetináčoch
-for(let x=-20.5;x<=20.5;x+=1.25)if(Math.abs(x)>1.5)addS(6+((Math.random()*3)|0),x+rnd(-.2,.2),6.05+rnd(-.1,.1),rnd(1,1.35),rnd(.8,1.05));
-[[-21.2,6.3],[-26.9,6.3]].forEach(q=>{addS(7,q[0],q[1],1.1,1);addS(0,q[0]+.15,q[1]+.2,.6,.5)});
+for(let x=-20.5;x<=20.5;x+=1.25)if(Math.abs(x)>1.5&&x>-14.6)addS(6+((Math.random()*3)|0),x+rnd(-.2,.2),6.05+rnd(-.1,.1),rnd(1,1.35),rnd(.8,1.05));
+[[-15.2,6.3],[-26.9,6.3]].forEach(q=>{addS(7,q[0],q[1],1.1,1);addS(0,q[0]+.15,q[1]+.2,.6,.5)});
 [[-21.6,-16.9],[-11,-16.9],[5.4,-12.9],[17.5,-12.9],[-30.5,-6],[-30.5,2],[29.5,-6],[29.5,2]].forEach(q=>{for(let k=0;k<3;k++)addS(6+k,q[0]+rnd(-.9,.9),q[1]+rnd(-.3,.3),rnd(1.1,1.6),rnd(.9,1.2))});
 // lúčne ostrovčeky v trávniku a pod stromami
 for(let p=0;p<46;p++){let cx,cz;do{cx=rnd(-55,55);cz=Math.random()<.75?rnd(-85,-20):rnd(24,70)}while(!okG(cx,cz));const ty=[0,1,2,3,4,5][(Math.random()*6)|0],ty2=(Math.random()*6)|0;for(let i=0;i<22;i++){const a=rnd(0,6.28),rr=Math.sqrt(Math.random())*rnd(1.2,2.6),x=cx+Math.cos(a)*rr,z=cz+Math.sin(a)*rr;if(okG(x,z))addS(Math.random()<.7?ty:ty2,x,z,rnd(.45,.7),rnd(.35,.6))}}
@@ -563,6 +563,26 @@ const GL={};{const c=cnv(256,256),x=c.getContext('2d'),g=x.createRadialGradient(
 // kapitoly so zlatým nádychom: úvod, prístup, rodinná atmosféra, otvorenie
 window.__LOW=LOW;const goldEl=document.createElement('div');goldEl.id='goldsh';(cv.parentNode||document.body).appendChild(goldEl);let goldLast=-1;
 const GOLDW=c=>Math.max(0,...[0,3,5,7].map(k=>1-Math.min(1,Math.abs(c-k)*1.1)));
+
+// ===== bezbariérový vstup: podesta, rampa so zábradlím, piktogram =====
+{const pav=M(0xd9d5cc,{roughness:.85}),edge=M(0xbdb8ae,{roughness:.9}),ss=M(0xd8dde2,{metalness:.9,roughness:.22}),tact=M(0xe8b923,{roughness:.7});
+ box(3.4,.3,2.1,-24,0,6.35,pav);                       // podesta pred dverami
+ box(3.4,.15,.32,-24,0,7.56,edge);box(3.4,.015,.06,-24,.3,7.37,tact,false); // schodík + kontrastný okraj
+ // rampa: klin 6 m, sklon 5 %
+ {const sh=new THREE.Shape();sh.moveTo(0,0);sh.lineTo(6.2,0);sh.lineTo(0,.3);sh.lineTo(0,0);const g=new THREE.ExtrudeGeometry(sh,{depth:1.5,bevelEnabled:false});const m=new THREE.Mesh(g,M(0xc4bdb0,{roughness:.9}));m.position.set(-22.3,0,5.55);m.castShadow=m.receiveShadow=true;G.add(m);
+  const st=new THREE.Mesh(new THREE.ExtrudeGeometry((()=>{const q=new THREE.Shape();q.moveTo(0,0);q.lineTo(6.2,0);q.lineTo(6.2,.06);q.lineTo(0,.36);q.lineTo(0,0);return q})(),{depth:.08,bevelEnabled:false}),edge);st.position.set(-22.3,0,7.05);G.add(st)}
+ box(1.5,.015,.4,-15.9,0,6.3,tact,false);              // hmatový pás na konci rampy
+ // zábradlie z nerezu po oboch stranách rampy a podesty
+ const rail=(x1,y1,x2,y2,z)=>{const L=Math.hypot(x2-x1,y2-y1),c=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,L,10),ss);c.position.set((x1+x2)/2,(y1+y2)/2,z);c.rotation.z=Math.atan2(y2-y1,x2-x1)-Math.PI/2;c.castShadow=true;G.add(c)};
+ const post=(x,y0,z)=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(.022,.022,.9,8),ss);c.position.set(x,y0+.45,z);c.castShadow=true;G.add(c)};
+ [5.62,7.0].forEach(z=>{for(let i=0;i<=4;i++){const x=-22.3+i*1.55,y=.3*(1-(x+22.3)/6.2);post(x,y,z)}rail(-22.3,1.2,-16.1,.9,z);rail(-22.3,.95,-16.1,.65,z)});
+ // modrý piktogram vozíčkára na podeste a na rampe
+ const c=cnv(256,256),x=c.getContext('2d');x.fillStyle='#1f5fb8';x.fillRect(0,0,256,256);x.strokeStyle='#fff';x.fillStyle='#fff';x.lineWidth=16;x.lineCap='round';x.lineJoin='round';
+ x.beginPath();x.arc(120,52,18,0,7);x.fill();x.beginPath();x.moveTo(112,82);x.lineTo(104,150);x.lineTo(160,150);x.lineTo(186,206);x.stroke();x.beginPath();x.moveTo(108,112);x.lineTo(160,112);x.stroke();
+ x.beginPath();x.arc(108,178,50,Math.PI*.35,Math.PI*1.75);x.stroke();
+ const pm=new THREE.MeshStandardMaterial({map:T2(c,1,1),roughness:.8});const pic=new THREE.Mesh(new THREE.PlaneGeometry(1,1),pm);pic.rotation.x=-Math.PI/2;pic.position.set(-20.2,.112,6.3);pic.rotation.y=0;pic.rotateOnWorldAxis(new THREE.Vector3(0,0,1),Math.atan2(.3,6.2));pic.receiveShadow=true;G.add(pic);
+ const sign=new THREE.Mesh(new THREE.PlaneGeometry(.42,.42),new THREE.MeshStandardMaterial({map:T2(c,1,1),roughness:.6}));sign.position.set(-15.95,1.25,7.02);G.add(sign);
+ box(.05,1.25,.05,-15.95,0,6.98,ss)}
 // kľúčové pohľady: kamera vždy kolmo na fasádu, vodorovne [x, výška, z kamery, z cieľa]
 const K=[[0,3.6,-74,-8],[-8,4.5,-64,-8],[-3.8,1.7,-20.4,-13],[-22.4,2.6,21,5],[5.5,4.4,-32,-8],[8,2.1,-27,-12],[-1,1.7,-37,-10],[10,4.2,50,0]];
 
@@ -577,24 +597,17 @@ for(let x=-42;x<=42;x+=14){box(.14,5.6,.14,x,0,9.6,rail);box(.1,.1,1.2,x,5.5,9.1
 {const pipe=M(0x55595e,{roughness:.5,metalness:.5});const dp=(x,z,h)=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,h,10),pipe);c.position.set(x,h/2,z);c.castShadow=true;G.add(c);const t=new THREE.Mesh(new THREE.BoxGeometry(.18,.12,.18),pipe);t.position.set(x,h-.1,z);G.add(t)};
  [[-21.75,5.25,7.2],[21.75,5.25,7.2],[-21.75,-5.25,7.2],[21.75,-5.25,7.2],[-10.35,-16.25,7.8],[18.15,-12.25,7.2],[4.85,-12.25,7.2],[-29.9,5.4,7.6]].forEach(q=>dp(...q));
  const txt=(t,w,h,f,col)=>{const c=cnv(1024,256),x=c.getContext('2d');x.fillStyle=col;x.font=f;x.textAlign='center';x.textBaseline='middle';x.fillText(t,512,128);const m=new THREE.MeshStandardMaterial({map:T2(c,1,1),transparent:true,roughness:.4,metalness:.3});return new THREE.Mesh(new THREE.PlaneGeometry(w,h),m)};
- {// elegantný podsvietený panel v identite: tmavozelená, mosadz, krém
+ {// podsvietený panel s originálnym logom Secura Vita
   const W=2048,Hc=640,c=cnv(W,Hc),x=c.getContext('2d');
-  const bg=x.createLinearGradient(0,0,0,Hc);bg.addColorStop(0,'#4d3526');bg.addColorStop(1,'#2c1e15');x.fillStyle=bg;x.fillRect(0,0,W,Hc);
-  for(let k=0;k<2600;k++){x.fillStyle=`rgba(255,255,255,${Math.random()*.025})`;x.fillRect(Math.random()*W,Math.random()*Hc,2,2)}
-  x.strokeStyle='#c99a4e';x.lineWidth=4;x.strokeRect(30,30,W-60,Hc-60);
-  const gold=x.createLinearGradient(0,150,0,560);gold.addColorStop(0,'#fbe7bd');gold.addColorStop(.5,'#e4b768');gold.addColorStop(1,'#f3d39a');
-  x.textAlign='center';x.textBaseline='middle';x.shadowColor='rgba(255,196,110,.85)';
-  x.save();x.translate(1024,112);x.strokeStyle=gold;x.lineWidth=7;x.shadowBlur=18;for(let k=0;k<4;k++){x.rotate(Math.PI/2);x.beginPath();x.ellipse(0,-27,15,27,0,0,7);x.stroke()}x.restore();
-  x.fillStyle=gold;x.shadowBlur=34;x.font='400 196px Georgia,"Times New Roman",serif';if('letterSpacing' in x)x.letterSpacing='10px';x.fillText('Secura Vita',1024,318);x.shadowBlur=10;x.fillText('Secura Vita',1024,318);
-  x.shadowBlur=14;x.font='500 60px Helvetica,Arial,sans-serif';if('letterSpacing' in x)x.letterSpacing='20px';x.fillStyle='#f1d9a8';x.fillText('DENNÝ STACIONÁR',1024,500);
-  x.shadowBlur=0;x.fillStyle='#c99a4e';x.fillRect(640,428,230,3);x.fillRect(1178,428,230,3);
-  const t=T2(c,1,1);t.anisotropy=8;const face=new THREE.MeshBasicMaterial({map:t,toneMapped:false}),side=M(0xb98535,{metalness:.8,roughness:.3});
+  const bg=x.createLinearGradient(0,0,0,Hc);bg.addColorStop(0,'#fbf7f0');bg.addColorStop(1,'#f1e8da');x.fillStyle=bg;x.fillRect(0,0,W,Hc);
+  x.strokeStyle='#c99a4e';x.lineWidth=6;x.strokeRect(26,26,W-52,Hc-52);
+  const t=T2(c,1,1);t.anisotropy=8;{const im=new Image();im.onload=()=>{const sc=Math.min((W-220)/im.width,(Hc-150)/im.height),w=im.width*sc,h=im.height*sc;x.drawImage(im,(W-w)/2,(Hc-h)/2,w,h);t.needsUpdate=true};im.src='img/logo.png'}const face=new THREE.MeshBasicMaterial({map:t,color:0xfaf6ee,toneMapped:false}),side=M(0xb98535,{metalness:.8,roughness:.3});
   const bx=new THREE.Mesh(new THREE.BoxGeometry(4.8,1.5,.1),[side,side,side,side,face,side]);bx.position.set(-26,3.66,5.42);bx.castShadow=true;G.add(bx);
   const st=M(0x8a8f94,{metalness:.8,roughness:.3});[[-27.9,4.15],[-24.1,4.15],[-27.9,3.17],[-24.1,3.17]].forEach(q=>box(.06,.06,.16,q[0],q[1]-.03,5.31,st,false));
   const hc=cnv(512,192),hx=hc.getContext('2d');hx.filter='blur(22px)';hx.fillStyle='rgba(255,180,100,1)';hx.fillRect(70,40,372,112);
   const halo=new THREE.Mesh(new THREE.PlaneGeometry(6.6,2.48),new THREE.MeshBasicMaterial({map:T2(hc,1,1),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.5,toneMapped:false}));halo.position.set(-26,3.66,5.27);G.add(halo);window.signHalo=halo.material}
  const st=M(0xc9ccd0,{metalness:.8,roughness:.25});box(.04,1.1,.06,-23.55,.6,5.38,st);box(.04,1.1,.06,-24.45,.6,5.38,st);
- box(2.2,.025,1.4,-24,0,6.05,M(0x2a2a2a,{roughness:1}),false);
+ box(2.2,.025,1.4,-24,.3,6.05,M(0x2a2a2a,{roughness:1}),false);
  const lamp=M(0xfff3d6,{emissive:0xffd9a0,emissiveIntensity:.6,roughness:.4}),lh=M(0x2f3236,{metalness:.5,roughness:.4});[-25.25,-22.75].forEach(x=>{box(.16,.34,.14,x,2.05,5.32,lh);box(.1,.24,.02,x,2.1,5.4,lamp,false)});
  {const c=cnv(128,128),x=c.getContext('2d');x.fillStyle='#1f5fb4';x.fillRect(0,0,128,128);x.strokeStyle='#fff';x.fillStyle='#fff';x.lineWidth=9;x.lineCap='round';x.beginPath();x.arc(62,28,9,0,7);x.fill();x.beginPath();x.moveTo(60,42);x.lineTo(58,74);x.lineTo(84,74);x.lineTo(96,100);x.stroke();x.beginPath();x.moveTo(59,56);x.lineTo(80,56);x.stroke();x.beginPath();x.arc(58,86,26,-2.3,1.2);x.stroke();
   const pl=new THREE.Mesh(new THREE.PlaneGeometry(.32,.32),new THREE.MeshStandardMaterial({map:T2(c,1,1),roughness:.5}));pl.position.set(-22.55,1.4,5.27);G.add(pl)}
@@ -605,7 +618,7 @@ for(let x=-42;x<=42;x+=14){box(.14,5.6,.14,x,0,9.6,rail);box(.1,.1,1.2,x,5.5,9.1
  const beds=[[-7,-18.1,9,.9],[7,-18.1,9,.9],[-15.6,-17,8,.8],[11.5,-13.3,10,.8],[-26,6.0,3.2,.0]];
  beds.forEach(b=>{if(!b[3])return;box(b[2],.06,b[3],b[0],0,b[1],soil,false);box(b[2]+.08,.12,.03,b[0],0,b[1]+b[3]/2,steel,false);box(b[2]+.08,.12,.03,b[0],0,b[1]-b[3]/2,steel,false)});
  // kvetináče pri vstupe
- const conc=M(0xb9b4aa,{roughness:.9});[[-21.2,6.3],[-26.9,6.3]].forEach(q=>{box(.9,.6,.9,q[0],0,q[1],conc);box(.8,.04,.8,q[0],.6,q[1],soil,false);CR.push([new THREE.Vector3(q[0],1.05,q[1]),.5])});
+ const conc=M(0xb9b4aa,{roughness:.9});[[-15.2,6.3],[-26.9,6.3]].forEach(q=>{box(.9,.6,.9,q[0],0,q[1],conc);box(.8,.04,.8,q[0],.6,q[1],soil,false);CR.push([new THREE.Vector3(q[0],1.05,q[1]),.5])});
 }
 // živé ploty z lístia a sokle budov
 {const core=M(0x22401a,{roughness:1});const hd=(x0,z0,x1,z1)=>{const L=Math.hypot(x1-x0,z1-z0),n=Math.ceil(L/.7);box(Math.abs(x1-x0)+.5,.75,Math.abs(z1-z0)+.5,(x0+x1)/2,0,(z0+z1)/2,core);for(let i=0;i<=n;i++){const t=i/n;CR.push([new THREE.Vector3(x0+(x1-x0)*t,.5,z0+(z1-z0)*t),rnd(.42,.55)])}};
