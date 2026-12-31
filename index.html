@@ -85,6 +85,7 @@ button,input,textarea{font:inherit;color:inherit}:focus-visible{outline:3px soli
 .h0 #ht{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.h0 .ln{display:none}
 .pw::before{display:none!important}#cap .cin{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(255,251,244,.94)!important}
 @media(max-width:600px){.hlogo{width:88vw;margin-bottom:12px}}
+#cap .ic{width:64px!important;height:64px!important;margin:0 0 12px!important;opacity:0;transform:scale(.8);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1)}#cap.on .ic{opacity:1;transform:none}#cap .ic svg{width:64%!important;height:64%!important}@media(max-width:820px){#cap .ic{width:48px!important;height:48px!important;margin-bottom:8px!important}}
 </style>
 </head>
 <body>
@@ -707,24 +708,26 @@ const day=t=>{if(Math.abs(t-lastD)<.004)return;lastD=t;const az=t*Math.PI;
 // ===== postavy v 3D (v mierke), biely prechod a titulok, ktorý sa píše vedľa postavy =====
 const PP=[];{const L=new THREE.TextureLoader(),sc=cnv(128,64),sx=sc.getContext('2d'),sg=sx.createRadialGradient(64,32,2,64,32,62);sg.addColorStop(0,'rgba(0,0,0,.5)');sg.addColorStop(1,'rgba(0,0,0,0)');sx.fillStyle=sg;sx.fillRect(0,0,128,64);const shT=T2(sc,1,1);
  const H=[0,1.66,1.72,1.32,1.74,1.38,1.72,1.78];
- for(let i=1;i<N;i++){const m=new THREE.MeshBasicMaterial({transparent:true,alphaTest:.04,side:THREE.DoubleSide,opacity:0,depthTest:false,depthWrite:false,fog:false});const me=new THREE.Mesh(new THREE.PlaneGeometry(1,1),m);me.visible=false;me.renderOrder=50;me.frustumCulled=false;
+ for(let i=1;i<N;i++){const m=new THREE.MeshBasicMaterial({transparent:true,alphaTest:.04,side:THREE.DoubleSide,opacity:0,depthTest:false,depthWrite:false,fog:false,toneMapped:false,color:new THREE.Color(1.06,1.05,1.03)});const me=new THREE.Mesh(new THREE.PlaneGeometry(1,1),m);me.visible=false;me.renderOrder=50;me.frustumCulled=false;
   const sh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:shT,transparent:true,depthWrite:false,opacity:0}));sh.rotation.x=-Math.PI/2;
-  const P={me,sh,h:H[i]||1.7,ar:.6,ok:false};L.load('img/p'+i+'.webp',t=>{t.encoding=THREE.sRGBEncoding;t.anisotropy=4;m.map=t;m.needsUpdate=true;P.ar=t.image.width/t.image.height;P.ok=true});
+  const pg=new THREE.PlaneGeometry(1,1);pg.translate(0,.5,0);const pm=new THREE.MeshBasicMaterial({color:0x1a1208,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide,fog:false,polygonOffset:true,polygonOffsetFactor:-2});const ps=new THREE.Mesh(pg,pm);ps.rotation.order='YXZ';ps.renderOrder=3;S.add(ps);
+  const P={me,sh,ps,h:H[i]||1.7,ar:.6,ok:false};L.load('img/p'+i+'.webp',t=>{t.encoding=THREE.sRGBEncoding;t.anisotropy=4;m.map=t;m.needsUpdate=true;pm.map=t;pm.alphaMap=null;pm.needsUpdate=true;P.ar=t.image.width/t.image.height;P.ok=true});
   S.add(me,sh);PP[i]=P}}
 const uvodEl=document.getElementById('uvod');addEventListener('scroll',()=>{if(uvodEl.getBoundingClientRect().bottom<=innerHeight*.75){capEl.classList.remove('on');dipEl.style.opacity=0;dipEl.dataset.o='0'}},{passive:true});
 const dipEl=document.getElementById('dip'),capEl=document.getElementById('cap'),capIn=capEl.querySelector('.cin'),STEPS=[...document.querySelectorAll('.step')];
 let capIdx=-1,capLang='',typeT=0,typeFull='',typeN=0;const vtmp=new THREE.Vector3();
-const buildCap=i=>{const c=STEPS[i]&&STEPS[i].querySelector('.card');if(!c){capIn.innerHTML='';typeFull='';return}const k=c.cloneNode(true);k.querySelectorAll('.ic,.pw,img').forEach(e=>e.remove());const h=k.querySelector('h2,h3');typeFull=h?h.innerHTML.replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').trim():'';if(h)h.innerHTML='';k.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));capIn.innerHTML=k.innerHTML;typeN=reduce?typeFull.length:0;typeT=0;capEl.classList.remove('done')};
+const buildCap=i=>{const c=STEPS[i]&&STEPS[i].querySelector('.card');if(!c){capIn.innerHTML='';typeFull='';return}const k=c.cloneNode(true);k.querySelectorAll('.pw,img').forEach(e=>e.remove());const h=k.querySelector('h2,h3');typeFull=h?h.innerHTML.replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').trim():'';if(h)h.innerHTML='';k.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));capIn.innerHTML=k.innerHTML;typeN=reduce?typeFull.length:0;typeT=0;capEl.classList.remove('done')};
 // miesta postáv [x, z, výška terénu, strana: 1 záhrada / -1 ulica]
 const SPOT=[null,[0.6,-30,0,1],[-4.6,-15.3,0,1],[-24.7,6.9,.3,-1],[3.2,-21.4,0,1],[13.0,-15.4,0,1],[-9.2,-19.6,0,1],[6.5,8.3,0,-1]];
 const frameStops=mob=>{const hv=Math.tan(cam.fov*Math.PI/360),hf=Math.atan(hv*cam.aspect);
  for(let i=1;i<N;i++){const P=PP[i],q=SPOT[i];if(!q)continue;const h=P?P.h:1.7,sg=q[3],D=mob?(h+.25)/(hv*1.02)+.4:h/(.8*2*hv),off=mob?0:Math.tan(hf)*D*.36,cy=q[2]+(mob?.15:h*.5);
   K[i][0]=q[0]-sg*off;K[i][1]=cy;K[i][2]=q[1]-sg*D;K[i][3]=q[1]+sg*12;if(P)P.D=D}};
-const placePerson=(i,mob)=>{const P=PP[i],q=SPOT[i];P.me.position.set(q[0],q[2]+P.h/2+.01,q[1]);P.me.scale.set(P.h*P.ar,P.h,1);P.sh.position.set(q[0],q[2]+.03,q[1]);P.sh.scale.set(P.h*P.ar*1.1,P.h*.35,1)};
+const placePerson=(i,mob)=>{const P=PP[i],q=SPOT[i];P.me.position.set(q[0],q[2]+P.h/2+.01,q[1]);P.me.scale.set(P.h*P.ar,P.h,1);P.sh.position.set(q[0],q[2]+.025,q[1]);P.sh.scale.set(P.h*P.ar*.9,P.h*.22,1);
+ const sx=sun.position.x,sz=sun.position.z,el=Math.atan2(sun.position.y,Math.hypot(sx,sz)),dl=Math.hypot(sx,sz)||1,dx=-sx/dl,dz=-sz/dl;P.ps.position.set(q[0],q[2]+.02,q[1]);P.ps.rotation.set(-Math.PI/2,Math.atan2(-dx,-dz),0);P.ps.scale.set(P.h*P.ar*.95,Math.min(2.2,Math.max(.55,1/Math.tan(el)))*P.h,1)};
 const storyFrame=dt=>{const mob=innerWidth<820,ci=Math.round(cur),f=cur-Math.floor(cur);frameStops(mob);
  let d=0;if(cur>=.5&&cur<N-1){const m=Math.abs(f-.5);d=Math.max(0,1-m/.3);d=d*d*(3-2*d);if(cur<1)d*=Math.min(1,(cur-.5)*4)}
  const ds=d.toFixed(3);if(dipEl.dataset.o!==ds){dipEl.dataset.o=ds;dipEl.style.opacity=ds}
- for(let i=1;i<N;i++){const P=PP[i];if(!P)continue;const a=(P.ok&&ci===i)?Math.max(0,1-Math.abs(cur-i)/.5):0;P.me.visible=a>0;P.me.material.opacity=Math.min(1,a*1.6);P.sh.material.opacity=a*.7;if(a>0)placePerson(i,mob)}
+ for(let i=1;i<N;i++){const P=PP[i];if(!P)continue;const a=(P.ok&&ci===i)?Math.max(0,1-Math.abs(cur-i)/.5):0;P.me.visible=a>0;P.me.material.opacity=Math.min(1,a*1.6);P.sh.material.opacity=a*.55;P.ps.material.opacity=a*.42;P.ps.visible=a>0;if(a>0)placePerson(i,mob)}
  const ub=uvodEl.getBoundingClientRect().bottom,P=PP[ci],show=!!(ub>innerHeight*.75&&ci>=1&&P&&P.ok&&Math.abs(cur-ci)<.28),lang=document.documentElement.lang;
  if(show&&(ci!==capIdx||lang!==capLang)){capIdx=ci;capLang=lang;buildCap(ci)}
  capEl.classList.toggle('on',show);
