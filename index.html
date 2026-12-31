@@ -707,20 +707,25 @@ const day=t=>{if(Math.abs(t-lastD)<.004)return;lastD=t;const az=t*Math.PI;
 // ===== postavy v 3D (v mierke), biely prechod a titulok, ktorý sa píše vedľa postavy =====
 const PP=[];{const L=new THREE.TextureLoader(),sc=cnv(128,64),sx=sc.getContext('2d'),sg=sx.createRadialGradient(64,32,2,64,32,62);sg.addColorStop(0,'rgba(0,0,0,.5)');sg.addColorStop(1,'rgba(0,0,0,0)');sx.fillStyle=sg;sx.fillRect(0,0,128,64);const shT=T2(sc,1,1);
  const H=[0,1.66,1.72,1.32,1.74,1.38,1.72,1.78];
- for(let i=1;i<N;i++){const m=new THREE.MeshBasicMaterial({transparent:true,alphaTest:.04,side:THREE.DoubleSide,opacity:0,depthWrite:true,fog:false});const me=new THREE.Mesh(new THREE.PlaneGeometry(1,1),m);me.visible=false;me.renderOrder=5;
+ for(let i=1;i<N;i++){const m=new THREE.MeshBasicMaterial({transparent:true,alphaTest:.04,side:THREE.DoubleSide,opacity:0,depthTest:false,depthWrite:false,fog:false});const me=new THREE.Mesh(new THREE.PlaneGeometry(1,1),m);me.visible=false;me.renderOrder=50;me.frustumCulled=false;
   const sh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:shT,transparent:true,depthWrite:false,opacity:0}));sh.rotation.x=-Math.PI/2;
   const P={me,sh,h:H[i]||1.7,ar:.6,ok:false};L.load('img/p'+i+'.webp',t=>{t.encoding=THREE.sRGBEncoding;t.anisotropy=4;m.map=t;m.needsUpdate=true;P.ar=t.image.width/t.image.height;P.ok=true});
   S.add(me,sh);PP[i]=P}}
+const uvodEl=document.getElementById('uvod');addEventListener('scroll',()=>{if(uvodEl.getBoundingClientRect().bottom<=innerHeight*.75){capEl.classList.remove('on');dipEl.style.opacity=0;dipEl.dataset.o='0'}},{passive:true});
 const dipEl=document.getElementById('dip'),capEl=document.getElementById('cap'),capIn=capEl.querySelector('.cin'),STEPS=[...document.querySelectorAll('.step')];
 let capIdx=-1,capLang='',typeT=0,typeFull='',typeN=0;const vtmp=new THREE.Vector3();
 const buildCap=i=>{const c=STEPS[i]&&STEPS[i].querySelector('.card');if(!c){capIn.innerHTML='';typeFull='';return}const k=c.cloneNode(true);k.querySelectorAll('.ic,.pw,img').forEach(e=>e.remove());const h=k.querySelector('h2,h3');typeFull=h?h.innerHTML.replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').trim():'';if(h)h.innerHTML='';k.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));capIn.innerHTML=k.innerHTML;typeN=reduce?typeFull.length:0;typeT=0;capEl.classList.remove('done')};
-const placePerson=(i,mob)=>{const A=K[i],sgn=Math.sign(A[3]-A[2])||1,hv=Math.tan(cam.fov*Math.PI/360),D0=Math.max(6,1.18*A[1]/hv),D=mob?D0*1.12:D0,hf=Math.atan(Math.tan(cam.fov*Math.PI/360)*cam.aspect),off=mob?0:Math.tan(hf)*D*.4;
- const P=PP[i];let z=A[2]+sgn*D;if(z>-18.8&&z<-17.4)z=-19.1;if(z>-13.3&&z<-11)z=-13.4;const x=A[0]+sgn*off;P.me.position.set(x,P.h/2,z);P.me.scale.set(P.h*P.ar,P.h,1);P.sh.position.set(x,.03,z);P.sh.scale.set(P.h*P.ar*1.1,P.h*.35,1);P.D=D};
-const storyFrame=dt=>{const mob=innerWidth<820,ci=Math.round(cur),f=cur-Math.floor(cur);
+// miesta postáv [x, z, výška terénu, strana: 1 záhrada / -1 ulica]
+const SPOT=[null,[0.6,-30,0,1],[-4.6,-15.3,0,1],[-24.7,6.9,.3,-1],[3.2,-21.4,0,1],[13.0,-15.4,0,1],[-9.2,-19.6,0,1],[6.5,8.3,0,-1]];
+const frameStops=mob=>{const hv=Math.tan(cam.fov*Math.PI/360),hf=Math.atan(hv*cam.aspect);
+ for(let i=1;i<N;i++){const P=PP[i],q=SPOT[i];if(!q)continue;const h=P?P.h:1.7,sg=q[3],D=mob?(h+.25)/(hv*1.02)+.4:h/(.8*2*hv),off=mob?0:Math.tan(hf)*D*.36,cy=q[2]+(mob?.15:h*.5);
+  K[i][0]=q[0]-sg*off;K[i][1]=cy;K[i][2]=q[1]-sg*D;K[i][3]=q[1]+sg*12;if(P)P.D=D}};
+const placePerson=(i,mob)=>{const P=PP[i],q=SPOT[i];P.me.position.set(q[0],q[2]+P.h/2+.01,q[1]);P.me.scale.set(P.h*P.ar,P.h,1);P.sh.position.set(q[0],q[2]+.03,q[1]);P.sh.scale.set(P.h*P.ar*1.1,P.h*.35,1)};
+const storyFrame=dt=>{const mob=innerWidth<820,ci=Math.round(cur),f=cur-Math.floor(cur);frameStops(mob);
  let d=0;if(cur>=.5&&cur<N-1){const m=Math.abs(f-.5);d=Math.max(0,1-m/.3);d=d*d*(3-2*d);if(cur<1)d*=Math.min(1,(cur-.5)*4)}
  const ds=d.toFixed(3);if(dipEl.dataset.o!==ds){dipEl.dataset.o=ds;dipEl.style.opacity=ds}
  for(let i=1;i<N;i++){const P=PP[i];if(!P)continue;const a=(P.ok&&ci===i)?Math.max(0,1-Math.abs(cur-i)/.5):0;P.me.visible=a>0;P.me.material.opacity=Math.min(1,a*1.6);P.sh.material.opacity=a*.7;if(a>0)placePerson(i,mob)}
- const P=PP[ci],show=!!(ci>=1&&P&&P.ok&&Math.abs(cur-ci)<.28),lang=document.documentElement.lang;
+ const ub=uvodEl.getBoundingClientRect().bottom,P=PP[ci],show=!!(ub>innerHeight*.75&&ci>=1&&P&&P.ok&&Math.abs(cur-ci)<.28),lang=document.documentElement.lang;
  if(show&&(ci!==capIdx||lang!==capLang)){capIdx=ci;capLang=lang;buildCap(ci)}
  capEl.classList.toggle('on',show);
  if(!show){capIdx=-1;return}
@@ -728,8 +733,8 @@ const storyFrame=dt=>{const mob=innerWidth<820,ci=Math.round(cur),f=cur-Math.flo
  const h=capIn.querySelector('h2,h3');if(h){const key=typeN+'|'+typeFull.length;if(h.dataset.k!==key){h.dataset.k=key;h.textContent=typeFull.slice(0,typeN);if(typeN<typeFull.length){const c=document.createElement('span');c.className='cur';h.appendChild(c)}}}
  if(typeN>=typeFull.length&&!capEl.classList.contains('done'))capEl.classList.add('done');
  const W=innerWidth,Hh=innerHeight,cw=capEl.offsetWidth,ch=capEl.offsetHeight;
- if(mob){vtmp.set(P.me.position.x,0,P.me.position.z).project(cam);let y=(1-(vtmp.y+1)/2)*Hh+8;y=Math.max(70,Math.min(y,Hh-ch-14));capEl.style.transform=`translate(0px,${y|0}px)`}
- else{vtmp.set(P.me.position.x,P.h*.6,P.me.position.z).project(cam);const px=(vtmp.x+1)/2*W,py=(1-(vtmp.y+1)/2)*Hh,halfW=(P.h*P.ar/2)/(2*Math.tan(cam.fov*Math.PI/360)*P.D)*Hh;let x=px+halfW+28,y=py-ch/2;x=Math.max(24,Math.min(x,W-cw-24));y=Math.max(80,Math.min(y,Hh-ch-24));capEl.style.transform=`translate(${x|0}px,${y|0}px)`}};
+ if(mob){let y=Hh-ch-16;capEl.style.transform=`translate(0px,${y|0}px)`}
+ else{vtmp.set(P.me.position.x,P.me.position.y+P.h*.1,P.me.position.z).project(cam);const px=(vtmp.x+1)/2*W,py=(1-(vtmp.y+1)/2)*Hh,halfW=(P.h*P.ar/2)/(2*Math.tan(cam.fov*Math.PI/360)*P.D)*Hh;let x=px+halfW+28,y=py-ch/2;x=Math.max(24,Math.min(x,W-cw-24));y=Math.max(80,Math.min(y,Hh-ch-24));capEl.style.transform=`translate(${x|0}px,${y|0}px)`}};
 let skip=0,idle=0,fr=0,slow=0,downg=false;
 const downgrade=()=>{if(downg)return;downg=true;R.setPixelRatio(Math.min(devicePixelRatio,1)*.75);if(R.shadowMap.enabled){R.shadowMap.enabled=false;S.traverse(o=>{if(o.material)[].concat(o.material).forEach(m=>m.needsUpdate=true)})}};
 const loop=t=>{requestAnimationFrame(loop);
